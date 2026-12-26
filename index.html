@@ -22,22 +22,24 @@ input{width:100%}button{cursor:pointer;font-weight:600}
 <style>
 #hero{padding:18px 0 20px;min-height:290px;display:flex;background:#d9a9b4}
 #hero .w{width:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
-#hero h1{align-self:start;font-size:18px;font-weight:800;background:#fff;color:#1b171c;padding:6px 12px;border-radius:8px}
+#hero h1{align-self:start;font-size:18px;font-weight:800;background:#fff;color:#1b171c;border-radius:8px}#hero h1 button{border:0;background:none;font-weight:800;padding:6px 12px}
 #caps{display:flex;justify-content:space-between;gap:6px}
 .cap{flex:1;max-width:120px;text-align:center;background:#fff;color:#1b171c;border-radius:12px;padding:10px 4px;font-size:13px;line-height:1.2}
 .cap b{display:block;font-size:19px;font-weight:800}
 #how{background:var(--soft);padding:14px 0}#how .w{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}#how p{flex:1 1 260px;max-width:62ch}
 nav{border-bottom:1px solid var(--line)}nav .w{display:flex;padding-inline:8px}
-nav button{flex:1;border:0;border-radius:0;padding:12px 2px;background:none;border-bottom:4px solid transparent;font-size:15px}
+nav button{flex:1 1 auto;border:0;border-radius:0;padding:12px 2px;background:none;border-bottom:4px solid transparent;font-size:15px}
 nav button[aria-selected=true]{border-color:var(--hot);color:var(--hot)}
+@media(max-width:400px){nav button{font-size:14px;padding-inline:1px}}
 </style>
-<header id="hero"><div class="w"><h1>Blend and Snap</h1><div id="caps"></div></div></header>
+<header id="hero"><div class="w"><h1><button data-home="1" aria-label="Blend and Snap, home">Blend and Snap</button></h1><div id="caps"></div></div></header>
 <div id="how"><div class="w"><p id="steps"></p></div></div>
-<nav><div class="w" role="tablist"><button role="tab" data-tab="blend">Blend</button><button role="tab" data-tab="between">Between</button><button role="tab" data-tab="pal">Palettes</button></div></nav>
+<nav><div class="w" role="tablist"><button role="tab" data-tab="blend">Blend</button><button role="tab" data-tab="between">Between</button><button role="tab" data-tab="pal">Palettes</button><button role="tab" data-tab="sur">Surprise</button></div></nav>
 <style>
 main{padding:22px 0 40px}section{display:grid;gap:16px}
 .pick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px}
 .dot{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #0002}
+.go{display:flex;align-items:center;gap:14px;text-align:left;padding:12px;font-weight:400;border-radius:12px}.go i{flex:none;width:84px;height:52px;border-radius:8px}.go b{display:block;font-size:17px;font-weight:800}.none{background:none!important;border:2px dashed var(--dim)}
 .pick span:last-child{margin-left:auto;color:var(--hot)}
 .list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .bl{display:block;padding:0;overflow:hidden;text-align:left;width:100%}
@@ -55,7 +57,8 @@ dialog::backdrop{background:#0009}
 footer{border-top:1px solid var(--line);padding:18px 0 40px}
 </style>
 <main class="w">
-<section id="s-blend"><h2>Pick a marker, get its partners</h2><button class="pick" id="p-sel"></button>
+<section id="s-home"><h2>What would you like to do?</h2><div class="two" id="go"></div></section>
+<section id="s-blend" hidden><h2>Pick a marker, get its partners</h2><button class="pick" id="p-sel"></button>
 <div class="row" id="soft" role="group" aria-label="Contrast"></div><div class="list" id="trios"></div></section>
 <section id="s-between" hidden><h2>Get from one color to another</h2><div class="two"><button class="pick" id="p-a"></button><button class="pick" id="p-b"></button></div>
 <div class="row" id="ns" role="group" aria-label="Markers in between"></div><p id="note" class="warn"></p></section>
@@ -66,11 +69,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px}
 .pc{display:grid;gap:4px}.pt{display:flex;align-items:center;justify-content:space-between;gap:8px}.pt .po{flex:1;font-size:17px;min-height:44px;align-content:center}
 .co{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}.ch{display:flex;align-items:center;gap:12px}.ch div{flex:1;line-height:1.3}.ch b{font-size:19px}
 .tg{border:0;background:none;padding:4px 0;width:100%;text-align:left;font-weight:400}.tg::after{content:"";flex:none;width:10px;height:10px;margin:0 6px 4px;border:solid var(--dim);border-width:0 3px 3px 0;transform:rotate(45deg)}.tg[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-6px}.cb{display:grid;gap:12px;justify-items:start}.cb .list{width:100%}
-.lv{font-size:14px;color:var(--dim);margin-bottom:4px}.lk{display:flex;gap:6px}.lk button{flex:1;padding:0;overflow:hidden;font-size:13px;display:grid}.lk i{display:block;height:64px}.lk span{padding:6px 0;line-height:1.25}.lk [aria-pressed=true]{outline:3px solid var(--hot);outline-offset:-3px}#sur{display:grid;gap:12px;border-bottom:1px solid var(--line);padding-bottom:20px}
+.lv{font-size:14px;color:var(--dim);margin-bottom:4px}.lk{display:flex;gap:6px}.lk button{flex:1;padding:0;overflow:hidden;font-size:13px;display:grid}.lk i{display:block;height:64px}.lk span{padding:6px 0;line-height:1.25}.lk [aria-pressed=true]{outline:3px solid var(--hot);outline-offset:-3px}#sur{display:grid;gap:12px}
 .pp{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:8px;display:grid;gap:10px;justify-items:start}
 .hp{min-height:150px!important}.hp .cap{padding:6px 2px}.hp .cap b{font-size:15px}
 </style>
-<section id="s-pal" hidden></section>
+<section id="s-pal" hidden></section><section id="s-sur" hidden><div id="sur"></div></section>
 </main>
 <footer><div class="w dim"><p>Blends are worked out from color values, so test on scrap paper first. Screen colors are approximate: they're adapted from swatches published by colorandcreatelab.com and coloringbunny.com, and brightened. This page isn't affiliated with Ohuhu.</p></div></footer>
 <dialog id="dlg" aria-label="Choose a marker"><div id="dh"><div class="row"><h2 style="flex:1">Choose a marker</h2><button id="dx">Close</button></div><div class="row"><input id="q" type="search" placeholder="Code or name" aria-label="Search code or name"><select id="fam" aria-label="Color family"></select></div></div><div id="dg" class="grid"></div></dialog>
@@ -170,7 +173,7 @@ const M=$('data').textContent.trim().split(/[;\n]/).map(r=>{let [c,n,h]=r.trim()
  .sort((p,q)=>order.indexOf(p.f)-order.indexOf(q.f)||p.c.replace(/^\D+/,'')[0]-q.c.replace(/^\D+/,'')[0]||depth(p.c)-depth(q.c));
 const by=Object.fromEntries(M.map(m=>[m.c,m]));
 // ---- state ----
-let st={tab:'blend',sel:'BG211',a:'Y19',b:'R412',n:2,soft:1,show:'all',cur:null,pal:null,pf:'All',shut:{},sur:null,lock:{}};
+let st={tab:'home',sel:null,a:null,b:null,n:2,soft:1,show:'all',cur:null,pal:null,pf:'All',shut:{},sur:null,lock:{}};
 const has=c=>!!by[c],pool=()=>M;
 let grp='';const PAL=[];$('pals').textContent.trim().split('\n').forEach(l=>{if(l[0]==='#')grp=l.slice(1);else{const [n,c]=l.split(':');PAL.push({n,g:grp,c:c.split(' '),id:n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'')})}});
 // ---- blending ----
@@ -206,42 +209,49 @@ const palNow=()=>st.pal==='surprise'&&st.sur?{id:'surprise',n:'Surprise palette'
 // ---- drawing ----
 const dot=m=>`<span class="dot" style="background:${m.css}"></span>`;
 const seg=(id,arr,cur,k)=>$(id).innerHTML=arr.map(([v,l])=>`<button class="t" data-k="${k}" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('');
-const pick=(id,c,l)=>$(id).innerHTML=`${dot(by[c])}<span><small class="dim">${l}</small><br>${c} ${esc(by[c].n)}</span><span>Change</span>`;
+const pick=(id,c,l)=>$(id).innerHTML=!c?`<span class="dot none"></span><span><small class="dim">${l}</small><br>Choose a marker</span><span>Choose</span>`:`${dot(by[c])}<span><small class="dim">${l}</small><br>${c} ${esc(by[c].n)}</span><span>Change</span>`;
 const strip=cs=>`<button class="bl" data-bl="${cs.join('-')}" aria-pressed="${st.cur?.join('-')===cs.join('-')}"><i style="background:${grad(cs)}"></i><span>${cs.map(c=>`<b>${c}</b>`).join('')}</span></button>`;
 const flat=cs=>`linear-gradient(90deg,${cs.map((c,i)=>`${by[c].css} ${100*i/cs.length}% ${100*(i+1)/cs.length}%`).join(',')})`;
 const stepText=c=>{const L=c.map(x=>by[x].lab[0]),down=L.every((v,i)=>!i||v<L[i-1]);return c.length===3&&down?`Color the whole shape with ${c[0]}. While it’s damp, cover about half with ${c[1]}, then put ${c[2]} in the shadows. Go back over each edge with the lighter marker.`:`Work across in order: ${c.join(', ')}. Overlap each pair while the ink is damp, and smooth the join with the lighter one.`};
-const hero=()=>{const pal=st.tab==='pal';$('how').hidden=pal;$('hero').classList.toggle('hp',pal);
- if(pal){const c=fill(palNow()||PAL[0]).map(x=>x.u);$('hero').style.background=flat(c);$('caps').innerHTML=st.pal?c.map(x=>`<div class="cap"><b>${x}</b></div>`).join(''):'';return}
- const c=st.cur;if(!c)return;$('hero').style.background=grad(c);$('caps').innerHTML=c.map(x=>`<div class="cap"><b>${x}</b>${esc(by[x].n)}</div>`).join('');
+const RAIN='R014 YR112 YR59 Y26 Y19 YG610 G313 BG011 BV38 BV015 V112 RV09'.split(' ');
+const hero=()=>{const c=st.cur,t=st.tab,own=t==='sur'?st.sur:t==='pal'?st.pal&&fill(palNow()||PAL[0]).map(x=>x.u):null,flatOn=['home','pal','sur'].includes(t)||!c;
+ $('how').hidden=flatOn;$('hero').classList.toggle('hp',flatOn);
+ if(flatOn){$('hero').style.background=flat(own||RAIN);$('caps').innerHTML=(own||[]).map(x=>`<div class="cap"><b>${x}</b></div>`).join('');return}
+ $('hero').style.background=grad(c);$('caps').innerHTML=c.map(x=>`<div class="cap"><b>${x}</b>${esc(by[x].n)}</div>`).join('');
  $('steps').textContent=stepText(c);
  document.querySelectorAll('[data-bl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bl===c.join('-')))};
 const cell=(m,p)=>`<button class="m" data-m="${m.c}"${p===undefined?'':` aria-pressed="${p}"`} lang="en">${dot(m)}<b>${m.c}</b><small>${esc(m.n)}</small></button>`;
 const surp=()=>{$('sur').innerHTML=st.sur?`<h2>Surprise me</h2><p class="dim">Tap a color to lock it, then shuffle the rest.</p><div class="lk">${st.sur.map(c=>`<button data-lk="${c}" aria-pressed="${!!st.lock[c]}" aria-label="${c} ${esc(by[c].n)}"><i style="background:${by[c].css}"></i><span><b>${c}</b><br>${st.lock[c]?'Locked':'Lock'}</span></button>`).join('')}</div><div class="row"><button class="on" data-shuf="1">Shuffle</button><button data-pal="surprise">See blends</button></div>`:''};
-const palList=()=>{if(!st.sur||!st.sur.every(has))shuffle();const F=['All',...new Set(PAL.map(p=>p.g))],l=PAL.filter(p=>st.pf==='All'||p.g===st.pf);
- $('s-pal').innerHTML=`<div id="sur"></div><h2>Palettes</h2><p class="dim">Each one is a set of colors for a whole page. Open it to see blends for every color.</p><div class="row" role="group" aria-label="Filter palettes">${F.map(f=>`<button class="t" data-pf="${f}" aria-pressed="${f===st.pf}">${f}</button>`).join('')}</div><div class="list" style="gap:20px 16px">${l.map(p=>{const c=fill(p).map(x=>x.u);return `<div class="pc"><div class="pt"><button class="po" data-pal="${p.id}">${esc(p.n)}</button></div><button class="po" data-pal="${p.id}" tabindex="-1" aria-hidden="true"><span class="st">${c.map(x=>`<i style="background:${by[x].css}"></i>`).join('')}</span><span class="cs">${c.map(x=>`<span>${x}</span>`).join('')}</span></button></div>`}).join('')}</div>`;surp()};
-const palOpen=p=>{$('s-pal').innerHTML=`<div class="row" style="justify-content:space-between"><button data-back="1">All palettes</button></div><h2>${esc(p.n)}</h2><p class="dim">Tap a blend to see how to lay it down. Tap a color to fold it away.</p><div class="row"><button data-all="1">Collapse all</button><button data-all="0">Expand all</button></div>`+fill(p).map(({c,u})=>{const t=three(u),k=p.id+'-'+c,shut=!!st.shut[k];return `<div class="co"><button class="ch tg" data-tg="${k}" aria-expanded="${!shut}" aria-controls="cb-${k}">${dot(by[u])}<div><b>${u}</b> ${esc(by[u].n)}${u!==c?`<br><span class="dim">Closest you have to ${c} ${esc(by[c].n)}</span>`:''}</div></button><div class="cb" id="cb-${k}"${shut?' hidden':''}><div class="list">${t.map(([l,x])=>`<div><p class="lv">${l}</p><button class="bl" data-pb="${x.join('-')}" aria-expanded="false"><i style="background:${grad(x)}"></i><span>${x.map(y=>`<b>${y}</b>`).join('')}</span></button></div>`).join('')||`<p class="warn">No smooth blend for ${u} in this set.</p>`}</div><button data-more="${u}">More ${u} blends</button></div></div>`}).join('')};
-const D={pal(){const p=palNow();p?palOpen(p):palList()},blend(){pick('p-sel',st.sel,'Starting marker');seg('soft',[[0,'Soft'],[1,'Medium'],[2,'Bold']],st.soft,'soft');const t=trios(st.sel,st.soft);if(!t.some(x=>x.join()===st.cur?.join()))st.cur=t[0]||st.cur;
+const palList=()=>{const F=['All',...new Set(PAL.map(p=>p.g))],l=PAL.filter(p=>st.pf==='All'||p.g===st.pf);
+ $('s-pal').innerHTML=`<h2>Palettes</h2><p class="dim">Each one is a set of colors for a whole page. Open it to see blends for every color.</p><div class="row" role="group" aria-label="Filter palettes">${F.map(f=>`<button class="t" data-pf="${f}" aria-pressed="${f===st.pf}">${f}</button>`).join('')}</div><div class="list" style="gap:20px 16px">${l.map(p=>{const c=fill(p).map(x=>x.u);return `<div class="pc"><div class="pt"><button class="po" data-pal="${p.id}">${esc(p.n)}</button></div><button class="po" data-pal="${p.id}" tabindex="-1" aria-hidden="true"><span class="st">${c.map(x=>`<i style="background:${by[x].css}"></i>`).join('')}</span><span class="cs">${c.map(x=>`<span>${x}</span>`).join('')}</span></button></div>`}).join('')}</div>`};
+const palOpen=p=>{$('s-pal').innerHTML=`<div class="row" style="justify-content:space-between"><button data-back="1">${p.id==='surprise'?'Back to Surprise me':'All palettes'}</button></div><h2>${esc(p.n)}</h2><p class="dim">Tap a blend to see how to lay it down. Tap a color to fold it away.</p><div class="row"><button data-all="1">Collapse all</button><button data-all="0">Expand all</button></div>`+fill(p).map(({c,u})=>{const t=three(u),k=p.id+'-'+c,shut=!!st.shut[k];return `<div class="co"><button class="ch tg" data-tg="${k}" aria-expanded="${!shut}" aria-controls="cb-${k}">${dot(by[u])}<div><b>${u}</b> ${esc(by[u].n)}${u!==c?`<br><span class="dim">Closest you have to ${c} ${esc(by[c].n)}</span>`:''}</div></button><div class="cb" id="cb-${k}"${shut?' hidden':''}><div class="list">${t.map(([l,x])=>`<div><p class="lv">${l}</p><button class="bl" data-pb="${x.join('-')}" aria-expanded="false"><i style="background:${grad(x)}"></i><span>${x.map(y=>`<b>${y}</b>`).join('')}</span></button></div>`).join('')||`<p class="warn">No smooth blend for ${u} in this set.</p>`}</div><button data-more="${u}">More ${u} blends</button></div></div>`}).join('')};
+const GO=[['blend','Start with a marker','Pick one and see its blends',()=>grad(['BV58','B111','B114'])],['between','Go between two colors','Find the markers that connect them',()=>grad(['Y19','YR59','RV111'])],['pal','Browse palettes','47 themes, from holidays to moods',()=>flat(['R23','RV17','Y06','YG66'])],['sur','Surprise me','Shuffle five random colors',()=>flat(['YR312','BV414','RV18','V32','WG38'])]];
+const D={home(){$('go').innerHTML=GO.map(([t,n,d,g])=>`<button class="go" data-go="${t}"><i style="background:${g()}"></i><span><b>${n}</b><span class="dim">${d}</span></span></button>`).join('')},
+ sur(){if(!st.sur||!st.sur.every(has))shuffle();surp()},
+ pal(){const p=palNow();p?palOpen(p):palList()},blend(){pick('p-sel',st.sel,'Starting marker');$('soft').hidden=!st.sel;if(!st.sel){st.cur=null;$('trios').innerHTML='';return}seg('soft',[[0,'Soft'],[1,'Medium'],[2,'Bold']],st.soft,'soft');const t=trios(st.sel,st.soft);if(!t.some(x=>x.join()===st.cur?.join()))st.cur=t[0]||st.cur;
   $('trios').innerHTML=t.length?t.map(strip).join(''):`<p class="warn">No smooth three-marker blend for ${st.sel} at this contrast. Try another contrast setting, or use Between to choose both ends yourself.</p>`},
- between(){pick('p-a',st.a,'From');pick('p-b',st.b,'To');seg('ns',[1,2,3,4].map(n=>[n,n+' between']),st.n,'n');st.cur=between(st.a,st.b,st.n);
+ between(){pick('p-a',st.a,'From');pick('p-b',st.b,'To');$('ns').hidden=!(st.a&&st.b);if(!st.a||!st.b){st.cur=null;$('note').textContent='Choose both markers to see what goes between them.';return}seg('ns',[1,2,3,4].map(n=>[n,n+' between']),st.n,'n');st.cur=between(st.a,st.b,st.n);
   let w=0,at='';st.cur.forEach((c,i)=>{const n=st.cur[i+1];if(n){const d=dist(by[c].lab,by[n].lab);if(d>w){w=d;at=c+' and '+n}}});
   $('note').textContent=st.a===st.b?'Pick two different markers.':w>.17?`The biggest jump is ${at}. ${st.n<4?'Add another marker in between, or test':'Test'} that join on scrap paper first.`:'Every step is a small one, so this should blend smoothly.'}};
-const draw=()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===st.tab));for(const t in D)$('s-'+t).hidden=t!==st.tab;D[st.tab]();hero()};
+const draw=()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===(st.tab==='pal'&&st.pal==='surprise'?'sur':st.tab)));document.querySelector('nav').hidden=st.tab==='home';for(const t in D)$('s-'+t).hidden=t!==st.tab;D[st.tab]();hero()};
 // ---- picker ----
-let target='sel';const grid=()=>{const q=$('q').value.trim().toLowerCase(),f=$('fam').value,l=M.filter(m=>has(m.c)&&(!f||m.f===f)&&(!q||(m.c+' '+m.n).toLowerCase().includes(q)));$('dg').innerHTML=l.map(m=>cell(m)).join('')||'<p style="grid-column:1/-1">No marker matches that.</p>'};
+let target='sel';const openPick=t=>{target=t;$('q').value='';grid();$('dlg').showModal();$('dlg').scrollTop=0};const grid=()=>{const q=$('q').value.trim().toLowerCase(),f=$('fam').value,l=M.filter(m=>has(m.c)&&(!f||m.f===f)&&(!q||(m.c+' '+m.n).toLowerCase().includes(q)));$('dg').innerHTML=l.map(m=>cell(m)).join('')||'<p style="grid-column:1/-1">No marker matches that.</p>'};
 $('fam').innerHTML='<option value="">All colors</option>'+order.map(f=>`<option value="${f}">${FN[f]}</option>`).join('');
-for(const [i,t] of [['p-sel','sel'],['p-a','a'],['p-b','b']])$(i).onclick=()=>{target=t;$('q').value='';grid();$('dlg').showModal();$('dlg').scrollTop=0};
+for(const [i,t] of [['p-sel','sel'],['p-a','a'],['p-b','b']])$(i).onclick=()=>openPick(t);
 $('q').oninput=$('fam').onchange=grid;$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 $('dg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;st[target]=b.dataset.m;if(target==='sel')st.cur=null;$('dlg').close();draw();scrollTo(0,0)};
 // ---- events ----
 let ly=0;document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.tab){st.tab=d.tab;draw()}
+ if(d.home){st.tab='home';st.pal=null;draw();scrollTo(0,0)}
+ else if(d.go){st.tab=d.go;st.pal=null;draw();scrollTo(0,0);if(d.go==='blend'&&!st.sel)openPick('sel')}
+ else if(d.tab){st.tab=d.tab;if(st.pal==='surprise')st.pal=null;draw()}
  else if(d.k){st[d.k]=d.k==='show'?d.v:+d.v;if(d.k==='soft')st.cur=null;draw();document.querySelector(`[data-k="${d.k}"][data-v="${d.v}"]`)?.focus()}
  else if(d.bl){st.cur=d.bl.split('-');hero();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
  else if(d.pf){st.pf=d.pf;draw();document.querySelector(`[data-pf="${d.pf}"]`)?.focus()}
- else if(d.pal){ly=scrollY;st.pal=d.pal;draw();scrollTo(0,0)}
- else if(d.shuf){shuffle();surp();document.querySelector('[data-shuf]')?.focus()}
+ else if(d.pal){ly=scrollY;st.pal=d.pal;st.tab='pal';draw();scrollTo(0,0)}
+ else if(d.shuf){shuffle();surp();hero();document.querySelector('[data-shuf]')?.focus()}
  else if(d.lk){if(st.lock[d.lk])delete st.lock[d.lk];else st.lock[d.lk]=1;surp();document.querySelector(`[data-lk="${d.lk}"]`)?.focus()}
- else if(d.back){st.pal=null;draw();scrollTo(0,ly)}
+ else if(d.back){if(st.pal==='surprise')st.tab='sur';st.pal=null;draw();scrollTo(0,ly)}
  else if(d.tg||d.all){document.querySelectorAll(d.tg?`[data-tg="${d.tg}"]`:'[data-tg]').forEach(t=>{const shut=d.tg?t.getAttribute('aria-expanded')==='true':d.all==='1';st.shut[t.dataset.tg]=shut;t.setAttribute('aria-expanded',!shut);t.nextElementSibling.hidden=shut})}
  else if(d.more){st.sel=d.more;st.cur=null;st.tab='blend';draw();scrollTo(0,0)}
  else if(d.pb){const o=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.pp').forEach(x=>x.remove());document.querySelectorAll('[data-pb]').forEach(x=>x.setAttribute('aria-expanded','false'));
