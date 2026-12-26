@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Blend and Snap</title>
+<meta name="description" content="Find three-marker blends and color palettes for the Ohuhu Honolulu 320 alcohol marker set.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171518);--ink:light-dark(#1b171c,#f4f0f4);--soft:light-dark(#f3f0f3,#262229);--line:light-dark(#d9d3da,#443d47);--dim:light-dark(#5f5762,#b9afbc);--hot:light-dark(#b3135a,#ff7fb2);--onhot:light-dark(#fff,#2a0615)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-size:22px;line-height:1.15;font-weight:800}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 14px}
+input{width:100%}button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding-inline:16px}.dim{color:var(--dim);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.on,button[aria-pressed=true].t{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#hero{padding:18px 0 20px;min-height:290px;display:flex;background:#d9a9b4}
+#hero .w{width:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+#hero h1{align-self:start;font-size:18px;font-weight:800;background:#fff;color:#1b171c;padding:6px 12px;border-radius:8px}
+#caps{display:flex;justify-content:space-between;gap:6px}
+.cap{flex:1;max-width:120px;text-align:center;background:#fff;color:#1b171c;border-radius:12px;padding:10px 4px;font-size:13px;line-height:1.2}
+.cap b{display:block;font-size:19px;font-weight:800}
+#how{background:var(--soft);padding:14px 0}#how .w{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}#how p{flex:1 1 260px;max-width:62ch}
+nav{border-bottom:1px solid var(--line)}nav .w{display:flex;padding-inline:8px}
+nav button{flex:1;border:0;border-radius:0;padding:12px 2px;background:none;border-bottom:4px solid transparent;font-size:15px}
+nav button[aria-selected=true]{border-color:var(--hot);color:var(--hot)}
+</style>
+<header id="hero"><div class="w"><h1>Blend and Snap</h1><div id="caps"></div></div></header>
+<div id="how"><div class="w"><p id="steps"></p></div></div>
+<nav><div class="w" role="tablist"><button role="tab" data-tab="blend">Blend</button><button role="tab" data-tab="between">Between</button><button role="tab" data-tab="pal">Palettes</button></div></nav>
+<style>
+main{padding:22px 0 40px}section{display:grid;gap:16px}
+.pick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px}
+.dot{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #0002}
+.pick span:last-child{margin-left:auto;color:var(--hot)}
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.bl{display:block;padding:0;overflow:hidden;text-align:left;width:100%}
+.bl i{display:block;height:64px}.bl span{display:flex;justify-content:space-between;padding:9px 12px;font-size:15px}
+.bl[aria-pressed=true]{outline:3px solid var(--hot);outline-offset:1px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.warn{background:var(--soft);padding:12px 14px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.m{padding:6px 2px;border-color:transparent;font-size:13px;line-height:1.2;display:grid;justify-items:center;gap:4px;align-content:start}
+.m small{font-weight:400;font-size:13px;overflow-wrap:break-word;max-width:100%;hyphens:auto}
+dialog{width:min(720px,100%);max-width:100%;height:88dvh;max-height:88dvh;margin:auto auto 0;border:0;border-radius:18px 18px 0 0;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+#dh{position:sticky;top:0;background:var(--bg);padding:14px 16px;display:grid;gap:10px;z-index:1}#dg{padding:0 16px 24px}
+#dh .row{flex-wrap:nowrap}select{flex:0 0 42%}
+footer{border-top:1px solid var(--line);padding:18px 0 40px}
+</style>
+<main class="w">
+<section id="s-blend"><h2>Pick a marker, get its partners</h2><button class="pick" id="p-sel"></button>
+<div class="row" id="soft" role="group" aria-label="Contrast"></div><div class="list" id="trios"></div></section>
+<section id="s-between" hidden><h2>Get from one color to another</h2><div class="two"><button class="pick" id="p-a"></button><button class="pick" id="p-b"></button></div>
+<div class="row" id="ns" role="group" aria-label="Markers in between"></div><p id="note" class="warn"></p></section>
+<style>
+.st{display:flex;height:60px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.st i{flex:1}
+.cs{display:flex}.cs span{flex:1;text-align:center;font-size:13px;color:var(--dim)}
+.po{border:0;background:none;padding:0;width:100%;display:grid;gap:5px;text-align:left}
+.pc{display:grid;gap:4px}.pt{display:flex;align-items:center;justify-content:space-between;gap:8px}.pt .po{flex:1;font-size:17px;min-height:44px;align-content:center}
+.co{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}.ch{display:flex;align-items:center;gap:12px}.ch div{flex:1;line-height:1.3}.ch b{font-size:19px}
+.tg{border:0;background:none;padding:4px 0;width:100%;text-align:left;font-weight:400}.tg::after{content:"";flex:none;width:10px;height:10px;margin:0 6px 4px;border:solid var(--dim);border-width:0 3px 3px 0;transform:rotate(45deg)}.tg[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-6px}.cb{display:grid;gap:12px;justify-items:start}.cb .list{width:100%}
+.lv{font-size:14px;color:var(--dim);margin-bottom:4px}.lk{display:flex;gap:6px}.lk button{flex:1;padding:0;overflow:hidden;font-size:13px;display:grid}.lk i{display:block;height:64px}.lk span{padding:6px 0;line-height:1.25}.lk [aria-pressed=true]{outline:3px solid var(--hot);outline-offset:-3px}#sur{display:grid;gap:12px;border-bottom:1px solid var(--line);padding-bottom:20px}
+.pp{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:8px;display:grid;gap:10px;justify-items:start}
+.hp{min-height:150px!important}.hp .cap{padding:6px 2px}.hp .cap b{font-size:15px}
+</style>
+<section id="s-pal" hidden></section>
+</main>
+<footer><div class="w dim"><p>Blends are worked out from color values, so test on scrap paper first. Screen colors are approximate: they're adapted from swatches published by colorandcreatelab.com and coloringbunny.com, and brightened. This page isn't affiliated with Ohuhu.</p></div></footer>
+<dialog id="dlg" aria-label="Choose a marker"><div id="dh"><div class="row"><h2 style="flex:1">Choose a marker</h2><button id="dx">Close</button></div><div class="row"><input id="q" type="search" placeholder="Code or name" aria-label="Search code or name"><select id="fam" aria-label="Color family"></select></div></div><div id="dg" class="grid"></div></dialog>
+<script id="pals" type="text/plain">
+#Holidays
+Cozy Christmas:R014 R016 G313 G315 Y26 E614
+Frosty Christmas:BV32 BV35 BV38 BV414 V34 CG02
+Candy Cane:R22 R013 R014 R016 CG01 BG21
+Vintage Christmas:Y34 Y26 R46 R215 G114 E311
+Gingerbread House:Y34 YR06 Y413 YR313 E415 R014
+Halloween Night:YR112 YR015 V112 V416 YG610 120
+Pastel Spooky:YR59 RV17 V22 V14 G34 BGY24
+Day of the Dead:Y19 YR112 RV111 V013 BG011 120
+Thanksgiving:Y45 Y410 YR015 YR215 YG212 E415
+Hanukkah:BV32 BV38 BV310 BV315 CG24 Y26
+New Year’s Eve:Y02 Y26 Y59 V416 CG24 120
+Valentine’s Day:R22 RV17 R112 R410 R213 E69
+Mardi Gras:Y19 Y28 G310 G313 V112 V416
+St. Patrick’s Day:Y28 YG66 G49 G310 G313 G315
+Easter:Y06 YR59 RV04 V22 BV35 G41
+Fourth of July:R013 R016 CG01 BV38 BV311 BV013
+#Occasions
+Birthday Party:Y06 YR59 RV09 V46 BV38 BG311
+Baby Shower:Y00 YR04 R22 V22 BV32 G41
+Wedding Blush:R50 YR43 YR47 R56 GG24 CG02
+Mother’s Day Bouquet:YR55 R26 R46 RV33 G24 YG36
+#Seasons
+Springtime:R23 RV17 YR59 Y06 YG66 V22
+Cherry Blossom:R23 RV05 R25 R28 E97 G34
+Summer Beach:Y42 Y19 YR511 BG05 B09 B112
+Autumn Leaves:Y28 YR19 YR111 YR515 R016 YG015
+Winter Woods:BV31 B27 B411 G316 E311 E313
+#Nature
+Wildflower Meadow:Y17 YR111 RV28 BV28 YG29 G310
+Cottage Garden:R26 RV33 Y07 G44 YG413 BV28
+Lavender Fields:Y42 V22 V14 V46 V412 YG36
+Mushroom Forest:E44 E58 E610 R016 YG215 YG015
+Rainforest:Y19 YG611 YG212 G313 BG314 G316
+Tropical Fruit:Y19 YR112 YR59 R112 RV111 YG610
+Berry Patch:R210 R212 RV515 V010 BV210 YG510
+Ocean:BG04 B06 B08 B111 B114 BG315
+Mermaid Lagoon:Y02 BG310 BG311 BG011 V38 RV25
+Koi Pond:YR52 YR112 R013 BG114 BG314 YG413
+Sunset:Y27 YR07 YR513 RV28 V46 BV210
+Desert Sunset:Y45 YR511 YR513 YR215 E69 V29
+Rainy Day:B27 BGY02 B311 B411 BGY24 B412
+Northern Lights:YG66 BG211 BG011 V112 BV015 B415
+Galaxy:BV26 RV311 V112 V416 BV015 120
+#Moods
+Cozy Café:Y34 Y69 Y515 E58 E413 E614
+Retro 70s:Y45 Y29 YR015 YR215 YG212 E413
+Vintage Rose:YR45 R57 R59 R69 E17 E311
+Dark Academia:Y215 E313 E415 R215 G316 E515
+Candy Shop:Y06 RV05 RV18 V18 BG05 BG21
+Strawberry Matcha:Y34 R22 R38 R112 YG66 YG413
+Neon Arcade:FY00 FY01 FY02 FY04 BG311 120
+</script>
+<script id="data" type="text/plain">
+Y69|Milk Tea|D4BDA5;Y413|Fawn|C19C80;Y62|Sandy Beige|ECE1D0;Y515|Light Walnut|A58372;Y412|Apple Cider|CCA285;Y14|Pale Lemon Yellow|E1DDA3;Y03|Pastel Yellow|E9E8C2;Y07|Banana Cream|D9C990;Y27|Sunflower|D2AF74;Y111|Mustard|D1A65B;Y26|Light Gold|D7B97F;Y28|Corn Yellow|CDA66B;Y315|Olive Yellow|AA8A60;Y415|Sand Storm|B38C6B;Y00|Lemon Mist|F9F6EA;Y611|Dark Sand|BB9F85;Y02|Lemon Chiffon|E8E1BA;Y06|Butter|E1D598;Y09|Summer Lemon|D4C381;Y19|Canary|D8C166
+Y17|Bright Lemon Yellow|DCD181;Y42|Warm Ivory|EADBC4;Y55|Golden Champagne|EED6BE;Y34|Eggnog Yellow|F4E9D6;Y59|Marigold Yellow|D1AF83;Y49|Autumn Leaf|D1A878;Y215|Toffee|B8835B;Y416|Golden Brown|9D785D;Y39|Straw|D2B78A;Y311|Termite Beige|C3A67A;Y216|Caramel|B2885E;Y213|Dark Marigold|C48B5E;Y29|Melon Yellow|CC995D;Y45|Cream|DDBC9D;Y46|Peach Yogurt|DAAE87;Y410|Goldenrod|D2A67A
+YR313|Potato Brown|A67965;YR39|Cinnamon|CC9A87;YR57|Tropical Peach|E0AEA2;YR00|Barely Blush|F5E4D5;YR45|Rosewater|E4C3B8;YR215|Aged Cherry Wood|9E635B;YR06|Raw Cashew|EACCBB;YR312|Light Earth Brown|B78977;YR314|Sandalwood|996F60;YR55|Pink Lemonade|DFC1B9;YR04|Pastel Peach|EDDBCF;YR33|Rose Cream|EAD2C9;YR34|Peach Cream|E5C1B7;YR47|Dusty Peach|E2BFB5;YR58|Pink Sand|E3B9B0;YR43|Pale Cherry Pink|EFD4CD;YR17|Sunset Orange|DCAD8B;YR111|Persimmon|CD865D;YR112|Orange|CE8358;YR07|Salmon Orange|E8BE9F
+YR515|Burnt Sienna|AF7766;YR52|Cameo Rose|F0DCD4;YR59|Cantaloupe|DDA99A;YR511|Pale Coral|D59782;YR11|Peachy Blush|EFD6C9;YR19|Marigold Orange|D6A570;YR015|Burnt Orange|BE7D5E;YR213|Squash Orange|C38B5E;YR513|Papaya|C97A66;YR03|Pastel Blush|F1DFD1
+R210|Deep Blush|BD7E90;R014|Deep Vermilion|A85D5B;R015|Crimson|945056;R412|Cerise|A95B6E;R413|Amaranth|A25C70;R213|Pomegranate|9D5768;R514|Prune Juice|7E5666;R215|Morello Cherry|82525A;R28|Pink Carnation|CD91A8;R46|Old Rose|BD838A;R38|Rose Pink|C2859F;R012|Fruit Punch|BD6662;R15|Lychee Juice|E1B9B7;R27|Pink Satin|C6899F;R112|Reddish Pink|C16F74;R410|Raspberry|B66A77;R212|Mulberry|A05771;R016|Chili Red|914846;R26|Valentine Pink|CE99AD;R48|Cherry Rose|B97380
+R211|Ruby|99576B;R59|Wine Berry|8A5C6D;R50|Orchid Wisp|F0E1E6;R54|Lavender Fog|D4BEC8;R56|Puce|C4A8B2;R57|Rose Dust|AD8395;R69|Dark Mauve|92767B;R513|Deep Wine|805963;R612|Raisin|76616A;R615|Black Grape|685E67;R22|Ballet Pink|F1DDDF;R23|Sakura|ECD0D6;R25|Tender Pink|D8A2B5;R310|Purplish Pink|AD708B;R312|Magenta|A15C73;R013|Tomato|B96F65;R16|Light Salmon|E4BDBE
+RV314|Grape Juice|854C71;RV311|Pansy|A05387;RV08|Pastel Pink|CB90AE;RV18|Bubblegum|CE90A8;RV19|Dahlia Pink|C987A7;RV316|Grape Jelly|724C78;RV17|Pink|D49FB0;RV212|Rich Raspberry|B2487B;RV111|Hot Pink|B95F8A;RV01|Water Lily|F8EFF2;RV04|Light Orchid|DEBACE;RV09|Disco Pink|C67DA0;RV39|Bright Fuchsia|B87299;RV310|Fuchsia|AD648E;RV23|Pink Wisp|E8D1E0;RV33|Thistle|DCC7D9;RV25|Rosy Lilac|D4ADC4;RV28|Hibiscus Pink|B582A0;RV514|Violet Merlot|86647B;RV515|Ripe Mulberry|7B5874;RV05|Pink Pearl|DDB1C8;RV29|Plum Pink|B07694;RV34|Faded Lilac|DDC7DA;RV35|Bright Lilac|D3B9CF;RV57|Dark Lilac|BFA1BE
+V18|Bright Lavender|C2A7C3;V010|Faded Violet|8676A1;V416|Deep Purple|4F487E;V13|Greyed Lavender|D1C9DD;V216|Morning Glory|5B558E;V38|Deep Periwinkle|A1A3C6;V14|Pale Purple|BEADC8;V08|Light Violet|9883AE;V29|Dull Violet|8880A4;V112|Vivid Violet|8F6C9B;V015|Deep Violet|7F718C;V013|Violet|7B5E8A;V22|Lavender Wisp|D0C9DF;V46|Lavender|A19CBF;V412|Lobelia|8E86B0;V414|Electric Indigo|666494;V32|Icy Periwinkle|D8E1EF;V34|Periwinkle|CED0E4
+BV35|Arctic Blue|AFC9DA;BV58|Crystal Blue|89B5D0;BV311|Royal Blue|3D669C;BV312|Deep Royal Blue|3D659B;BV32|Pale Sky Blue|D3E3E7;BV48|Distressed Denim|97ABC2;BV414|Denim Blue|718CA7;BV415|Antwerp Blue|577D98;BV05|Cornflower|9CB5D4;BV08|Havelock Blue|819ABE;BV013|French Ultramarine|4C5F97;BV015|Deep Ultramarine|4E5A93;BV31|Cloud Blue|DADFE3;BV38|Sky Blue|8AABCA;BV310|Brilliant Blue|5D7DA9;BV314|Lapis Lazuli|546F95;BV315|Cobalt Blue|4A6A8C;BV514|Vintage Navy|5A6C8E;BV29|Iris|66729B;BV26|Pale Blue Violet|A7ACC9;BV15|Dusty Periwinkle|B5BDCD;BV28|Bluebonnet|6C79A8;BV210|Blueberry|576295;BV115|Shadow Blue|70728F
+B03|Frost|C0D2D9;B05|Robin Egg Blue|AACAD7;B114|Cerulean Blue|44758F;B09|Tahitian Blue|6DA8BE;B112|Process Blue|4787AC;B015|Celadon Blue|417595;B06|Light Cerulean|8EC0D1;B28|Smoke Blue|A6BFD2;B02|Light Minty Blue|BBD6DA;B310|Blue Dusk|A5BAC4;B411|Rich Slate Blue|788E9C;B415|Stormy Night|535D68;B21|Porcelain Blue|DCEAE9;B27|Fog Blue|BBCBD5;B311|Stone Blue|90ACBA;B412|Gunmetal Blue|687E8B;B115|Classic Blue|38628D;B08|Cotton Candy Blue|88B8C8;B111|Pool Blue|4C8FB7;B315|Deep Cerulean|5D7C8B
+BG314|Peacock Green|488683;BG315|Castleton Green|4E7E7B;BG215|Dark Pine Green|4B877B;BG05|Light Sea Blue|A1C8CD;BG212|Bright Pine Green|5EA28D;BG21|Mint Wisp|E0E9E1;BG04|Sea Spray|B1D1D6;BG19|Sea Blue|8DBEBF;BG09|Aquamarine|89BCBD;BG310|Seafoam Green|A9CCC6;BG211|Spearmint|81B4A1;BG24|Sea Glass Blue|BCD3C5;BG011|Teal|54A0A3;BG114|Faded Teal|6FA8AE;BG311|Turquoise|68A89E
+BGY02|Pigeon Grey|B9C1C5;BGY00|Cashmere Grey|D8DDDD;BGY24|Storm Grey|758088;BGY25|Cracked Pepper|6D777F;BGY35|Iron Grey|676B74;BGY15|Blue Steel Grey|929DA1;BGY18|Graphite Grey|747A7B;BGY13|Seagull Grey|A0A6A9;BGY38|Charcoal Grey|55595E
+G315|Dark Emerald|48796F;G316|Deep Jade Green|4B6D66;G013|Muted Turquoise|81A5A6;G312|Emerald Green|528F75;G310|Shamrock Green|76A07E;G311|Jade Green|70A886;G114|Aged Pine Green|6E8E88;G113|Dusty Jade Green|799B90;G36|Glass Green|91B99A;G112|Pale Cobalt Green|90ACA2;G41|Peppermint|D1E0C9;G34|Pale Green|C6D9C4;G47|Spring Green|A3C297;G012|Mineral Green|99B5AE;G313|Green|4E7E66;G24|Celadon|BCC9BC;G44|Sea Glass Green|B5CDB4;G210|Sea Green|82AA96;G49|Sour Apple|A5BE95;G410|Grass Green|91AB78;G43|Vintage Pale Green|D0DBC7
+YG415|Cascade Green|63716B;YG07|Honeydew Melon|CCCE96;YG111|Celery|D2CC94;YG112|Lemon Lime|D0C882;YG113|Pear Green|C0BA6E;YG66|Fresh Green|C6D4AB;YG610|Bright Lime|98B773;YG611|Mantis Green|8EAF70;YG36|Beige Green|B2BDA3;YG29|Apple Green|AEB684;YG312|Artichoke Green|A3AF89;YG215|Thatch Green|898372;YG413|Fern Green|7D9576;YG510|Bud Green|A4B476;YG012|Yellow Green|BEBD83;YG211|Edamame|A4AC6D;YG06|Sugarcane|CFD2A3;YG212|Guacamole|938D62;YG015|Dark Olive|878362;YG414|Dark Fern Green|708571
+YGY02|Abalone Grey|E5E0DA;YGY05|Dovetail Grey|B4ACAE;YGY11|Collingwood Grey|D4CEC3;YGY13|Oyster Grey|DBD9CD;YGY17|Platinum Grey|B5AEA8;YGY18|Stone Grey|8F8987
+GG11|Fog Grey|B3B5BA;GG12|Pastel Icy Grey|A5B1B7;GG10|Soft Cool Grey|CCCED0;GG03|Silver Cloud|E4E8E9;GG05|Evergreen Fog|96A4A3;GG24|Wispy Grey|C7CBC7;GG25|Pilgrim Haze|AEB9B8;GG07|Steel Grey|86888C;GG16|Dark Anchor Grey|6A6F76;GG15|Dark Neutral Grey|61656D
+E415|Cedar Brown|836C61;E85|Cherry Taupe|D5B9B8;E610|Light Mahogany|A7756E;E69|Russet Brown|C4A291;E614|Maple Syrup|80635F;E44|Soft Sand|E5CCB2;E58|Fawn Brown|B39485;E46|Coral Sand|D8B097;E311|Sandbar Brown|AD9988;E413|Dark Brown|917E73;E92|Ash Rose|D7CAC5;E97|Deep Rose Grey|B19B99;E914|Bark Brown|796566;E06|Bog Mist Green|CFCBB9;E011|Pale Camo Green|A3A295;E211|Light Elm Wood|C2AC8C;E313|Swamp Mud|877968;E314|Military Olive|72675E;E05|Pale Moss|DADCC8;E22|Lime Juice|E5D9C1;E713|Red Bean|866164;E212|Dusty Olive|AE9F7F;E511|Chocolate Mocha|8A6F6B;E515|Black Brown|5F5656;E26|Pale Celery|DBC9AD;E17|Sage Grey|C9C1A6;E14|Khaki Beige|D0C6B8;E19|Dried Sage|C1B8A6
+CG17|Cool Grey|989EA7;CG01|Cloud Grey|E7E7E7;CG02|Light Grey|DFDFE1;CG24|Grey|B3B6B9;CG28|Web Grey|7E8187;CG18|Icy Grey|959EA8;CG25|Deep Grey|A0A3A6
+WG10|Porcelain|EFEFED;WG08|Heathered Grape|8B848C;WG01|Lite Lavender|D4CDD3;WG04|Icy Lavender|CFC9CD;WG06|Star Dust|A8A0AA;WG26|Silver Grey|B2ACAF;WG27|Antique Silver|A19B9D;WG37|Dark Charcoal|636266;WG38|Caviar|55595A
+FY00|Fluorescent Yellow|D3D178;FY01|Fluorescent Orange|D08A5A;FY02|Fluorescent Red|C46E6D;FY04|Fluorescent Violet|7579A7;120|Black|2B2D2C
+</script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// ---- color math (OKLab) ----
+const lin=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,gam=v=>v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055;
+const toLab=h=>{const [r,g,b]=[0,2,4].map(i=>lin(parseInt(h.slice(i,i+2),16)/255));
+ const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ return [.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]};
+const rgb=([L,a,b])=>{const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;
+ return [4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s]};
+const css=lab=>{let [L,a,b]=lab,k=1,c=rgb(lab);while(k>.3&&c.some(v=>v<-.001||v>1.001)){k-=.04;c=rgb([L,a*k,b*k])}
+ return 'rgb('+c.map(v=>Math.round(255*gam(Math.min(1,Math.max(0,v))))).join(' ')+')'};
+// Published swatches are dull photos: brighten colored ones, leave greys alone.
+const lift=([L,a,b])=>{const c=Math.hypot(a,b),k=1+.55*Math.min(1,Math.max(0,(c-.02)/.05));return [Math.min(.985,L+.5*c*(k-1)),a*k,b*k]};
+const depth=c=>+c.replace(/^\D+/,'').slice(1)||0,fam=c=>c.match(/^\D*/)[0]||'120';
+const FN={Y:'Yellow',YR:'Orange and peach',R:'Red and rose',RV:'Pink and magenta',V:'Violet',BV:'Blue violet',B:'Blue',BG:'Teal',G:'Green',YG:'Yellow green',E:'Brown and earth',CG:'Cool grey',BGY:'Blue grey',GG:'Green grey',YGY:'Yellow grey',WG:'Warm grey',FY:'Fluorescent',120:'Black'};
+const order=Object.keys(FN).filter(k=>k!=='120').concat('120');
+const M=$('data').textContent.trim().split(/[;\n]/).map(r=>{let [c,n,h]=r.trim().split('|');const x=c[0]==='+';if(x)c=c.slice(1);const lab=lift(toLab(h));return {c,n,x,lab,css:css(lab),f:fam(c)}})
+ .sort((p,q)=>order.indexOf(p.f)-order.indexOf(q.f)||p.c.replace(/^\D+/,'')[0]-q.c.replace(/^\D+/,'')[0]||depth(p.c)-depth(q.c));
+const by=Object.fromEntries(M.map(m=>[m.c,m]));
+// ---- state ----
+let st={tab:'blend',sel:'BG211',a:'Y19',b:'R412',n:2,soft:1,show:'all',cur:null,pal:null,pf:'All',shut:{},sur:null,lock:{}};
+const has=c=>!!by[c],pool=()=>M;
+let grp='';const PAL=[];$('pals').textContent.trim().split('\n').forEach(l=>{if(l[0]==='#')grp=l.slice(1);else{const [n,c]=l.split(':');PAL.push({n,g:grp,c:c.split(' '),id:n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'')})}});
+// ---- blending ----
+const hueGap=(p,q)=>{const c1=Math.hypot(p[1],p[2]),c2=Math.hypot(q[1],q[2]);return Math.sqrt(Math.max(0,(p[1]-q[1])**2+(p[2]-q[2])**2-(c1-c2)**2))};
+const step=(p,q,t)=>{const d=p[0]-q[0];if(d<t*.45||d>t*1.8)return 9;const u=Math.hypot(p[1],p[2]),v=Math.hypot(q[1],q[2]);if(Math.max(u,v)>.07&&Math.min(u,v)<.3*Math.max(u,v))return 9;/* no grey next to a bright */return Math.abs(d-t)*.55+hueGap(p,q)*1.6+Math.abs(u-v)*.7};
+const T=[.06,.1,.15];
+const trios=(c,soft)=>{const m=by[c],t=T[soft],P=pool().filter(x=>x!==m&&x.f!=='FY'),out=[];
+ const near=(x,dir)=>P.map(y=>[y,dir<0?step(x.lab,y.lab,t):step(y.lab,x.lab,t)]).filter(e=>e[1]<9).sort((a,b)=>a[1]-b[1]).slice(0,14);
+ const dn=near(m,-1),up=near(m,1);
+ for(const [d,s] of dn)for(const [e,r] of near(d,-1))out.push([[m,d,e],s+r]);
+ for(const [u,s] of up)for(const [e,r] of near(u,1))out.push([[e,u,m],s+r]);
+ for(const [u,s] of up)for(const [d,r] of dn)out.push([[u,m,d],s+r]);
+ out.sort((a,b)=>a[1]-b[1]);const used={},res=[];
+ for(const [tr,s] of out){if(s>.34)break;const o=tr.filter(x=>x!==m);if(o.some(x=>(used[x.c]||0)>1)||o.every(x=>used[x.c]))continue;o.forEach(x=>used[x.c]=(used[x.c]||0)+1);res.push(tr.map(x=>x.c));if(res.length>7)break}
+ return res};
+const mix=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t),dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);
+const between=(a,b,n)=>{const A=by[a],B=by[b],P=pool().filter(m=>m!==A&&m!==B&&m.f!=='FY'),r=[A];
+ for(let i=1;i<=n;i++){const t=mix(A.lab,B.lab,i/(n+1));const best=P.filter(m=>!r.includes(m)).sort((x,y)=>dist(x.lab,t)-dist(y.lab,t))[0];if(best)r.push(best)}
+ return r.concat(B).map(m=>m.c)};
+const grad=cs=>{const s=[];cs.forEach((c,i)=>{const L=by[c].lab;s.push(css(L));if(cs[i+1])for(const t of [.25,.5,.75])s.push(css(mix(L,by[cs[i+1]].lab,t)))});return `linear-gradient(90deg,${s.map((c,i)=>c+' '+(6+88*i/(s.length-1)).toFixed(1)+'%').join(',')})`};
+// Swap any unticked palette color for the closest ticked one not already in the palette.
+const fill=p=>{const out=[];p.c.forEach(c=>{let u=c;if(!has(c)){const n=pool().filter(m=>!p.c.includes(m.c)&&!out.some(o=>o.u===m.c)).sort((x,y)=>dist(x.lab,by[c].lab)-dist(y.lab,by[c].lab))[0];u=n?.c||c}out.push({c,u})});return out};
+// One soft, one medium and one bold blend per color, topped up to three where a level has none.
+const three=c=>{const seen={},r=[],L=['Soft','Medium','Bold'],all=[0,1,2].map(i=>trios(c,i));all.forEach((l,i)=>{const t=l.find(t=>!seen[t]);if(t){seen[t]=1;r.push([i,t])}});
+ for(let i=0;i<3&&r.length<3;i++)for(const t of all[i])if(r.length<3&&!seen[t]){seen[t]=1;r.push([i,t])}
+ return r.sort((a,b)=>a[0]-b[0]).map(([i,t])=>[L[i],t])};
+// Surprise me: five random markers, well apart, with a spread of light and dark. Locked ones stay.
+const shuffle=()=>{const P=pool().filter(m=>m.f!=='FY');if(P.length<5)return;const keepC=(st.sur||[]).map(c=>st.lock[c]&&has(c)?c:null);while(keepC.length<5)keepC.push(null);let best=null,bs=-9;
+ for(let i=0;i<60;i++){const s=keepC.slice();s.forEach((c,j)=>{if(!c){let x;do x=P[Math.random()*P.length|0].c;while(s.includes(x));s[j]=x}});const L=s.map(c=>by[c].lab),C=L.map(l=>Math.hypot(l[1],l[2])),l=L.map(x=>x[0]);let mn=9;L.forEach((a,x)=>L.forEach((b,y)=>{if(y>x)mn=Math.min(mn,dist(a,b))}));
+  const v=Math.min(mn,.14)*3+Math.min(Math.max(...l)-Math.min(...l),.4)-(Math.max(...C)-Math.min(...C))*1.2+Math.random()*.15;if(v>bs){bs=v;best=s}}
+ st.sur=best;st.lock=Object.fromEntries(keepC.filter(Boolean).map(c=>[c,1]));for(const k in st.shut)if(k.startsWith('surprise-'))delete st.shut[k]};
+const palNow=()=>st.pal==='surprise'&&st.sur?{id:'surprise',n:'Surprise palette',c:st.sur}:PAL.find(p=>p.id===st.pal);
+// ---- drawing ----
+const dot=m=>`<span class="dot" style="background:${m.css}"></span>`;
+const seg=(id,arr,cur,k)=>$(id).innerHTML=arr.map(([v,l])=>`<button class="t" data-k="${k}" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('');
+const pick=(id,c,l)=>$(id).innerHTML=`${dot(by[c])}<span><small class="dim">${l}</small><br>${c} ${esc(by[c].n)}</span><span>Change</span>`;
+const strip=cs=>`<button class="bl" data-bl="${cs.join('-')}" aria-pressed="${st.cur?.join('-')===cs.join('-')}"><i style="background:${grad(cs)}"></i><span>${cs.map(c=>`<b>${c}</b>`).join('')}</span></button>`;
+const flat=cs=>`linear-gradient(90deg,${cs.map((c,i)=>`${by[c].css} ${100*i/cs.length}% ${100*(i+1)/cs.length}%`).join(',')})`;
+const stepText=c=>{const L=c.map(x=>by[x].lab[0]),down=L.every((v,i)=>!i||v<L[i-1]);return c.length===3&&down?`Color the whole shape with ${c[0]}. While it’s damp, cover about half with ${c[1]}, then put ${c[2]} in the shadows. Go back over each edge with the lighter marker.`:`Work across in order: ${c.join(', ')}. Overlap each pair while the ink is damp, and smooth the join with the lighter one.`};
+const hero=()=>{const pal=st.tab==='pal';$('how').hidden=pal;$('hero').classList.toggle('hp',pal);
+ if(pal){const c=fill(palNow()||PAL[0]).map(x=>x.u);$('hero').style.background=flat(c);$('caps').innerHTML=st.pal?c.map(x=>`<div class="cap"><b>${x}</b></div>`).join(''):'';return}
+ const c=st.cur;if(!c)return;$('hero').style.background=grad(c);$('caps').innerHTML=c.map(x=>`<div class="cap"><b>${x}</b>${esc(by[x].n)}</div>`).join('');
+ $('steps').textContent=stepText(c);
+ document.querySelectorAll('[data-bl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bl===c.join('-')))};
+const cell=(m,p)=>`<button class="m" data-m="${m.c}"${p===undefined?'':` aria-pressed="${p}"`} lang="en">${dot(m)}<b>${m.c}</b><small>${esc(m.n)}</small></button>`;
+const surp=()=>{$('sur').innerHTML=st.sur?`<h2>Surprise me</h2><p class="dim">Tap a color to lock it, then shuffle the rest.</p><div class="lk">${st.sur.map(c=>`<button data-lk="${c}" aria-pressed="${!!st.lock[c]}" aria-label="${c} ${esc(by[c].n)}"><i style="background:${by[c].css}"></i><span><b>${c}</b><br>${st.lock[c]?'Locked':'Lock'}</span></button>`).join('')}</div><div class="row"><button class="on" data-shuf="1">Shuffle</button><button data-pal="surprise">See blends</button></div>`:''};
+const palList=()=>{if(!st.sur||!st.sur.every(has))shuffle();const F=['All',...new Set(PAL.map(p=>p.g))],l=PAL.filter(p=>st.pf==='All'||p.g===st.pf);
+ $('s-pal').innerHTML=`<div id="sur"></div><h2>Palettes</h2><p class="dim">Each one is a set of colors for a whole page. Open it to see blends for every color.</p><div class="row" role="group" aria-label="Filter palettes">${F.map(f=>`<button class="t" data-pf="${f}" aria-pressed="${f===st.pf}">${f}</button>`).join('')}</div><div class="list" style="gap:20px 16px">${l.map(p=>{const c=fill(p).map(x=>x.u);return `<div class="pc"><div class="pt"><button class="po" data-pal="${p.id}">${esc(p.n)}</button></div><button class="po" data-pal="${p.id}" tabindex="-1" aria-hidden="true"><span class="st">${c.map(x=>`<i style="background:${by[x].css}"></i>`).join('')}</span><span class="cs">${c.map(x=>`<span>${x}</span>`).join('')}</span></button></div>`}).join('')}</div>`;surp()};
+const palOpen=p=>{$('s-pal').innerHTML=`<div class="row" style="justify-content:space-between"><button data-back="1">All palettes</button></div><h2>${esc(p.n)}</h2><p class="dim">Tap a blend to see how to lay it down. Tap a color to fold it away.</p><div class="row"><button data-all="1">Collapse all</button><button data-all="0">Expand all</button></div>`+fill(p).map(({c,u})=>{const t=three(u),k=p.id+'-'+c,shut=!!st.shut[k];return `<div class="co"><button class="ch tg" data-tg="${k}" aria-expanded="${!shut}" aria-controls="cb-${k}">${dot(by[u])}<div><b>${u}</b> ${esc(by[u].n)}${u!==c?`<br><span class="dim">Closest you have to ${c} ${esc(by[c].n)}</span>`:''}</div></button><div class="cb" id="cb-${k}"${shut?' hidden':''}><div class="list">${t.map(([l,x])=>`<div><p class="lv">${l}</p><button class="bl" data-pb="${x.join('-')}" aria-expanded="false"><i style="background:${grad(x)}"></i><span>${x.map(y=>`<b>${y}</b>`).join('')}</span></button></div>`).join('')||`<p class="warn">No smooth blend for ${u} in this set.</p>`}</div><button data-more="${u}">More ${u} blends</button></div></div>`}).join('')};
+const D={pal(){const p=palNow();p?palOpen(p):palList()},blend(){pick('p-sel',st.sel,'Starting marker');seg('soft',[[0,'Soft'],[1,'Medium'],[2,'Bold']],st.soft,'soft');const t=trios(st.sel,st.soft);if(!t.some(x=>x.join()===st.cur?.join()))st.cur=t[0]||st.cur;
+  $('trios').innerHTML=t.length?t.map(strip).join(''):`<p class="warn">No smooth three-marker blend for ${st.sel} at this contrast. Try another contrast setting, or use Between to choose both ends yourself.</p>`},
+ between(){pick('p-a',st.a,'From');pick('p-b',st.b,'To');seg('ns',[1,2,3,4].map(n=>[n,n+' between']),st.n,'n');st.cur=between(st.a,st.b,st.n);
+  let w=0,at='';st.cur.forEach((c,i)=>{const n=st.cur[i+1];if(n){const d=dist(by[c].lab,by[n].lab);if(d>w){w=d;at=c+' and '+n}}});
+  $('note').textContent=st.a===st.b?'Pick two different markers.':w>.17?`The biggest jump is ${at}. ${st.n<4?'Add another marker in between, or test':'Test'} that join on scrap paper first.`:'Every step is a small one, so this should blend smoothly.'}};
+const draw=()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===st.tab));for(const t in D)$('s-'+t).hidden=t!==st.tab;D[st.tab]();hero()};
+// ---- picker ----
+let target='sel';const grid=()=>{const q=$('q').value.trim().toLowerCase(),f=$('fam').value,l=M.filter(m=>has(m.c)&&(!f||m.f===f)&&(!q||(m.c+' '+m.n).toLowerCase().includes(q)));$('dg').innerHTML=l.map(m=>cell(m)).join('')||'<p style="grid-column:1/-1">No marker matches that.</p>'};
+$('fam').innerHTML='<option value="">All colors</option>'+order.map(f=>`<option value="${f}">${FN[f]}</option>`).join('');
+for(const [i,t] of [['p-sel','sel'],['p-a','a'],['p-b','b']])$(i).onclick=()=>{target=t;$('q').value='';grid();$('dlg').showModal();$('dlg').scrollTop=0};
+$('q').oninput=$('fam').onchange=grid;$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('dg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;st[target]=b.dataset.m;if(target==='sel')st.cur=null;$('dlg').close();draw();scrollTo(0,0)};
+// ---- events ----
+let ly=0;document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){st.tab=d.tab;draw()}
+ else if(d.k){st[d.k]=d.k==='show'?d.v:+d.v;if(d.k==='soft')st.cur=null;draw();document.querySelector(`[data-k="${d.k}"][data-v="${d.v}"]`)?.focus()}
+ else if(d.bl){st.cur=d.bl.split('-');hero();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ else if(d.pf){st.pf=d.pf;draw();document.querySelector(`[data-pf="${d.pf}"]`)?.focus()}
+ else if(d.pal){ly=scrollY;st.pal=d.pal;draw();scrollTo(0,0)}
+ else if(d.shuf){shuffle();surp();document.querySelector('[data-shuf]')?.focus()}
+ else if(d.lk){if(st.lock[d.lk])delete st.lock[d.lk];else st.lock[d.lk]=1;surp();document.querySelector(`[data-lk="${d.lk}"]`)?.focus()}
+ else if(d.back){st.pal=null;draw();scrollTo(0,ly)}
+ else if(d.tg||d.all){document.querySelectorAll(d.tg?`[data-tg="${d.tg}"]`:'[data-tg]').forEach(t=>{const shut=d.tg?t.getAttribute('aria-expanded')==='true':d.all==='1';st.shut[t.dataset.tg]=shut;t.setAttribute('aria-expanded',!shut);t.nextElementSibling.hidden=shut})}
+ else if(d.more){st.sel=d.more;st.cur=null;st.tab='blend';draw();scrollTo(0,0)}
+ else if(d.pb){const o=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.pp').forEach(x=>x.remove());document.querySelectorAll('[data-pb]').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(!o){b.setAttribute('aria-expanded','true');b.insertAdjacentHTML('afterend',`<div class="pp"><p>${stepText(d.pb.split('-'))}</p></div>`)}}
+});
+// ---- start ----
+draw();
+}</script></body></html>
