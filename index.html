@@ -2,81 +2,71 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Blend and Snap</title>
 <meta name="description" content="Find three-marker blends and color palettes for the Ohuhu Honolulu 320 alcohol marker set.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1B1B1A">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#171518);--ink:light-dark(#1b171c,#f4f0f4);--soft:light-dark(#f3f0f3,#262229);--line:light-dark(#d9d3da,#443d47);--dim:light-dark(#5f5762,#b9afbc);--hot:light-dark(#b3135a,#ff7fb2);--onhot:light-dark(#fff,#2a0615)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,p{margin:0}h2{font-size:22px;line-height:1.15;font-weight:800}
-button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 14px}
-input{width:100%}button{cursor:pointer;font-weight:600}
+:root{color-scheme:dark;--bg:#1B1B1A;--ink:#EFEFEC;--line:#55554F;--dim:#B9B9B2;--hot:#8AA4FF;--pad:max(24px,5vw)}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+main{padding-bottom:48px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+h1{font:400 clamp(44px,8vw,104px)/1 Gloock,Georgia,serif;letter-spacing:-.03em;padding:32px var(--pad) 26px;max-width:14ch;box-sizing:content-box;overflow-wrap:break-word}
+h2{font:400 27px/1.1 Gloock,Georgia,serif}
+h3,.lb{font:500 14px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+button,input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ink);min-height:46px;padding:10px 18px;-webkit-appearance:none;appearance:none}
+input,select{border-color:var(--line);width:100%}input::placeholder{color:var(--dim)}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:disabled{cursor:default;border-color:var(--line);color:var(--dim)}
+button.f[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(hover:hover){button:not(:disabled):not([aria-pressed=true]):hover{color:var(--hot)}}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.w{max-width:1080px;margin:auto;padding-inline:16px}.dim{color:var(--dim);font-size:14px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.on,button[aria-pressed=true].t{background:var(--hot);color:var(--onhot);border-color:var(--hot)}
-[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}.in{padding-inline:var(--pad)}.row{display:flex;flex-wrap:wrap;gap:10px}.soft{color:var(--dim)}.vh{display:none}@media(min-width:500px){.vh{display:inline}}.gap{padding-block:0 26px}
+.msg{padding:18px var(--pad);border-block:1px solid var(--line);max-width:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style></head><body class="home">
 <style>
-#hero{padding:18px 0 20px;min-height:290px;display:flex;background:#d9a9b4}
-#hero .w{width:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
-#hero h1{align-self:start;font-size:18px;font-weight:800;background:#fff;color:#1b171c;border-radius:8px}#hero h1 button{border:0;background:none;font-weight:800;padding:6px 12px}
-#caps{display:flex;justify-content:space-between;gap:6px}
-.cap{flex:1;max-width:120px;text-align:center;background:#fff;color:#1b171c;border-radius:12px;padding:10px 4px;font-size:13px;line-height:1.2}
-.cap b{display:block;font-size:19px;font-weight:800}
-#how{background:var(--soft);padding:14px 0}#how .w{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}#how p{flex:1 1 260px;max-width:62ch}
-nav{border-bottom:1px solid var(--line)}nav .w{display:flex;padding-inline:8px}
-nav button{flex:1 1 auto;border:0;border-radius:0;padding:12px 2px;background:none;border-bottom:4px solid transparent;font-size:15px}
-nav button[aria-selected=true]{border-color:var(--hot);color:var(--hot)}
-@media(max-width:400px){nav button{font-size:14px;padding-inline:1px}}
+header{border-bottom:1px solid var(--line)}header button{border:0;font:400 21px Gloock,Georgia,serif;padding:14px var(--pad);width:100%;text-align:left}
+nav{border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav div{display:flex;padding-inline:calc(var(--pad) - 10px);width:max-content}
+nav button{border:0;padding:12px 10px;font-size:15px;box-shadow:none}nav button[aria-selected=true]{color:var(--hot);box-shadow:inset 0 -3px var(--hot)}
+.home header{display:none}#rain{height:clamp(170px,24vw,300px)}
+#s-home h1{font-size:clamp(60px,10vw,128px);line-height:.98;padding:44px max(24px,5vw)}
+#go{display:grid;gap:26px;padding:0 max(24px,5vw);max-width:1200px}
+.go{display:block;width:100%;padding:0;font-weight:500}.go i{display:block;height:28px}.go span{display:block;padding:18px 14px}
+@media(min-width:700px){#go{grid-template-columns:1fr 1fr}.go i{height:44px}}
 </style>
-<header id="hero"><div class="w"><h1><button data-home="1" aria-label="Blend and Snap, home">Blend and Snap</button></h1><div id="caps"></div></div></header>
-<div id="how"><div class="w"><p id="steps"></p></div></div>
-<nav><div class="w" role="tablist"><button role="tab" data-tab="blend">Blend</button><button role="tab" data-tab="between">Between</button><button role="tab" data-tab="pal">Palettes</button><button role="tab" data-tab="sur">Surprise</button></div></nav>
+<header><button data-home="1" aria-label="Blend and Snap, home">Blend and Snap</button></header>
+<nav aria-label="Tools"><div role="tablist"><button role="tab" data-tab="blend">Blend</button><button role="tab" data-tab="between">Between</button><button role="tab" data-tab="pal">Palettes</button><button role="tab" data-tab="sur">Surprise</button></div></nav>
+<main>
+<section id="s-home"><div id="rain"></div><h1>Blend<br>and Snap</h1><div id="go"></div></section>
 <style>
-main{padding:22px 0 40px}section{display:grid;gap:16px}
-.pick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px}
-.dot{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #0002}
-.go{display:flex;align-items:center;gap:14px;text-align:left;padding:12px;font-weight:400;border-radius:12px}.go i{flex:none;width:84px;height:52px;border-radius:8px}.go b{display:block;font-size:17px;font-weight:800}.none{background:none!important;border:2px dashed var(--dim)}
-.pick span:last-child{margin-left:auto;color:var(--hot)}
-.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.bl{display:block;padding:0;overflow:hidden;text-align:left;width:100%}
-.bl i{display:block;height:64px}.bl span{display:flex;justify-content:space-between;padding:9px 12px;font-size:15px}
-.bl[aria-pressed=true]{outline:3px solid var(--hot);outline-offset:1px}
-.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
-.warn{background:var(--soft);padding:12px 14px;border-radius:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
-.m{padding:6px 2px;border-color:transparent;font-size:13px;line-height:1.2;display:grid;justify-items:center;gap:4px;align-content:start}
-.m small{font-weight:400;font-size:13px;overflow-wrap:break-word;max-width:100%;hyphens:auto}
-dialog{width:min(720px,100%);max-width:100%;height:88dvh;max-height:88dvh;margin:auto auto 0;border:0;border-radius:18px 18px 0 0;padding:0;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:#0009}
-#dh{position:sticky;top:0;background:var(--bg);padding:14px 16px;display:grid;gap:10px;z-index:1}#dg{padding:0 16px 24px}
-#dh .row{flex-wrap:nowrap}select{flex:0 0 42%}
-footer{border-top:1px solid var(--line);padding:18px 0 40px}
+.pick{display:flex;align-items:center;gap:16px;width:100%;border:0;border-top:1px solid var(--line);padding:14px var(--pad);text-align:left}.pick>span:last-child{margin-left:auto;text-decoration:underline;text-underline-offset:4px}
+.dot{flex:none;display:block;width:52px;height:52px;border:1px solid var(--line)}.none{border:1px dashed var(--dim)}
+.seg{display:flex;margin:0 var(--pad) 26px;max-width:560px}.seg button{flex:1;padding-inline:4px;border-color:var(--line)}.seg button+button{border-left:0}
+.rw{padding:0 0 28px}.rw .lb{padding:0 var(--pad) 10px}
+.bl{display:block;width:100%;border:0;padding:0 var(--pad);text-align:left}.bl>i{display:block;height:96px}.sl{display:flex;gap:6px;margin-top:6px}.sl b{flex:1;padding:22px 0 8px 10px;font-weight:600;font-size:15px}.sl.many{gap:4px}.sl.many b{padding-left:4px;font-size:13px}
+.pp{padding:16px var(--pad) 0;display:grid;gap:14px;justify-items:start}.pp p{max-width:60ch}.nm{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+#top{display:flex;align-items:flex-end}#top.on{min-height:clamp(230px,34vw,420px);margin-bottom:28px}#top.on h1{font-size:clamp(52px,9vw,120px);padding-block:24px}
+@media(min-width:900px){#trios{display:grid;grid-template-columns:1fr 1fr;align-items:start}#trios .rw:first-child{grid-column:1/-1}#trios .rw:first-child .bl>i{height:180px}.cb{display:grid;grid-template-columns:repeat(3,1fr);align-items:start}.cb .mo{grid-column:1/-1}}
 </style>
-<main class="w">
-<section id="s-home"><h2>What would you like to do?</h2><div class="two" id="go"></div></section>
-<section id="s-blend" hidden><h2>Pick a marker, get its partners</h2><button class="pick" id="p-sel"></button>
-<div class="row" id="soft" role="group" aria-label="Contrast"></div><div class="list" id="trios"></div></section>
-<section id="s-between" hidden><h2>Get from one color to another</h2><div class="two"><button class="pick" id="p-a"></button><button class="pick" id="p-b"></button></div>
-<div class="row" id="ns" role="group" aria-label="Markers in between"></div><p id="note" class="warn"></p></section>
+<section id="s-blend" hidden><div id="top"><h1 id="h-blend"></h1></div><div class="in gap"><button id="p-sel"></button></div><div class="seg" id="soft" role="group" aria-label="Contrast"></div><div id="trios"></div></section>
+<section id="s-between" hidden><h1>Go between two colors</h1><button class="pick" id="p-a"></button><button class="pick" id="p-b" style="border-bottom:1px solid var(--line);margin-bottom:26px"></button><p class="lb in" id="nl" style="padding-bottom:10px">Markers in between</p><div class="seg" id="ns" role="group" aria-label="Markers in between"></div><div id="path"></div><p id="note" class="msg"></p></section>
 <style>
-.st{display:flex;height:60px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.st i{flex:1}
-.cs{display:flex}.cs span{flex:1;text-align:center;font-size:13px;color:var(--dim)}
-.po{border:0;background:none;padding:0;width:100%;display:grid;gap:5px;text-align:left}
-.pc{display:grid;gap:4px}.pt{display:flex;align-items:center;justify-content:space-between;gap:8px}.pt .po{flex:1;font-size:17px;min-height:44px;align-content:center}
-.co{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}.ch{display:flex;align-items:center;gap:12px}.ch div{flex:1;line-height:1.3}.ch b{font-size:19px}
-.tg{border:0;background:none;padding:4px 0;width:100%;text-align:left;font-weight:400}.tg::after{content:"";flex:none;width:10px;height:10px;margin:0 6px 4px;border:solid var(--dim);border-width:0 3px 3px 0;transform:rotate(45deg)}.tg[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-6px}.cb{display:grid;gap:12px;justify-items:start}.cb .list{width:100%}
-.lv{font-size:14px;color:var(--dim);margin-bottom:4px}.lk{display:flex;gap:6px}.lk button{flex:1;padding:0;overflow:hidden;font-size:13px;display:grid}.lk i{display:block;height:64px}.lk span{padding:6px 0;line-height:1.25}.lk [aria-pressed=true]{outline:3px solid var(--hot);outline-offset:-3px}#sur{display:grid;gap:12px}
-.pp{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:8px;display:grid;gap:10px;justify-items:start}
-.hp{min-height:150px!important}.hp .cap{padding:6px 2px}.hp .cap b{font-size:15px}
+.st{display:flex;height:72px}.st i{flex:1}.cs{display:flex}.cs span{flex:1;text-align:center;font-size:14px;padding:8px 0;font-weight:500}
+.pl{display:grid;gap:34px;padding:6px var(--pad) 0}.pt{display:flex;align-items:center;justify-content:space-between}.po{border:0;width:100%;padding:0;text-align:left;display:block}.pt .po{flex:1;padding:12px 0 0}.pc .st{height:120px}
+@media(min-width:700px){.pl{grid-template-columns:1fr 1fr;gap:44px 32px}.pc .st{height:150px}}@media(min-width:1100px){.pl{grid-template-columns:repeat(3,1fr)}}
+.star{border:0;padding:12px 0 0 12px;font-size:14px;white-space:nowrap}.star[aria-pressed=true]{color:var(--hot)}
+.tg{display:flex;align-items:center;gap:16px;width:100%;border:0;border-top:1px solid var(--line);padding:14px var(--pad);text-align:left}.tg div{flex:1}.tg h2{font-size:25px}
+.tg::after{content:"+";font-size:26px;line-height:1}.tg[aria-expanded=true]::after{content:"–"}
+.mo{padding:6px var(--pad) 28px}.lk{display:flex;margin-bottom:26px}.lk button{flex:1;border:0;padding:0 0 18px;height:clamp(330px,62vh,640px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:14px;line-height:1.4}.lk b{font-weight:600}.lk [aria-pressed=true]{box-shadow:inset 0 0 0 5px currentColor}#sur .row button{flex:1}@media(hover:hover){.lk button:hover{text-decoration:underline}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:14px 8px}.m{border:0;padding:0 0 6px;font-size:14px;line-height:1.3;display:grid;align-content:start;text-align:left;gap:3px}.m .dot{width:100%;height:64px}.m small{font-size:13px;overflow-wrap:break-word;hyphens:auto}.m b{font-weight:600}
 </style>
-<section id="s-pal" hidden></section><section id="s-sur" hidden><div id="sur"></div></section>
+<section id="s-pal" hidden></section><section id="s-sur" hidden><h1 class="sr">Surprise me</h1><div id="sur"></div></section>
+
 </main>
-<footer><div class="w dim"><p>Blends are worked out from color values, so test on scrap paper first. Screen colors are approximate: they're adapted from swatches published by colorandcreatelab.com and coloringbunny.com, and brightened. This page isn't affiliated with Ohuhu.</p></div></footer>
-<dialog id="dlg" aria-label="Choose a marker"><div id="dh"><div class="row"><h2 style="flex:1">Choose a marker</h2><button id="dx">Close</button></div><div class="row"><input id="q" type="search" placeholder="Code or name" aria-label="Search code or name"><select id="fam" aria-label="Color family"></select></div></div><div id="dg" class="grid"></div></dialog>
+<style>
+dialog{width:min(760px,100%);max-width:100%;height:92dvh;max-height:92dvh;margin:auto auto 0;border:0;border-top:1px solid var(--ink);padding:0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000b}
+#dh{position:sticky;top:0;z-index:1;background:var(--bg);padding:16px;display:grid;gap:12px;border-bottom:1px solid var(--line)}#dh div{display:flex;gap:10px;align-items:center}#dh h2{flex:1}#fam{flex:0 0 42%}#dg.grid{padding:16px 16px 28px}#dg.wall{display:grid;grid-template-columns:repeat(6,1fr)}.wall button{border:0;padding:0;height:56px;min-height:0}.wall [aria-pressed=true]{box-shadow:inset 0 0 0 4px currentColor}#pk{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--ink);padding:14px 16px;display:flex;align-items:center;gap:14px}#pk span:nth-child(2){flex:1}@media(min-width:600px){#dg.wall{grid-template-columns:repeat(12,1fr)}}
+</style>
+<dialog id="dlg" aria-label="Choose a marker"><div id="dh"><div><h2>Pick a marker</h2><button id="dx">Close</button></div><div><input id="q" type="search" placeholder="Code or name" aria-label="Search code or name"><select id="fam" aria-label="Color family"></select></div></div><div id="dg"></div><div id="pk" hidden></div></dialog>
+
 <script id="pals" type="text/plain">
 #Holidays
 Cozy Christmas:R014 R016 G313 G315 Y26 E614
@@ -208,55 +198,59 @@ const shuffle=()=>{const P=pool().filter(m=>m.f!=='FY');if(P.length<5)return;con
 const palNow=()=>st.pal==='surprise'&&st.sur?{id:'surprise',n:'Surprise palette',c:st.sur}:PAL.find(p=>p.id===st.pal);
 // ---- drawing ----
 const dot=m=>`<span class="dot" style="background:${m.css}"></span>`;
-const seg=(id,arr,cur,k)=>$(id).innerHTML=arr.map(([v,l])=>`<button class="t" data-k="${k}" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('');
-const pick=(id,c,l)=>$(id).innerHTML=!c?`<span class="dot none"></span><span><small class="dim">${l}</small><br>Choose a marker</span><span>Choose</span>`:`${dot(by[c])}<span><small class="dim">${l}</small><br>${c} ${esc(by[c].n)}</span><span>Change</span>`;
-const strip=cs=>`<button class="bl" data-bl="${cs.join('-')}" aria-pressed="${st.cur?.join('-')===cs.join('-')}"><i style="background:${grad(cs)}"></i><span>${cs.map(c=>`<b>${c}</b>`).join('')}</span></button>`;
+const seg=(id,arr,cur,k)=>$(id).innerHTML=arr.map(([v,l])=>`<button class="f" data-k="${k}" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('');
+const pick=(id,c,l)=>$(id).innerHTML=`${c?dot(by[c]):'<span class="dot none"></span>'}<span><span class="lb">${l}</span><br>${c?c+' '+esc(by[c].n):'Choose a marker'}</span><span>${c?'Change':'Choose'}</span>`;
 const flat=cs=>`linear-gradient(90deg,${cs.map((c,i)=>`${by[c].css} ${100*i/cs.length}% ${100*(i+1)/cs.length}%`).join(',')})`;
-const stepText=c=>{const L=c.map(x=>by[x].lab[0]),down=L.every((v,i)=>!i||v<L[i-1]);return c.length===3&&down?`Color the whole shape with ${c[0]}. While it’s damp, cover about half with ${c[1]}, then put ${c[2]} in the shadows. Go back over each edge with the lighter marker.`:`Work across in order: ${c.join(', ')}. Overlap each pair while the ink is damp, and smooth the join with the lighter one.`};
+const stepText=c=>{const L=c.map(x=>by[x].lab[0]),down=L.every((v,i)=>!i||v<L[i-1]);return c.length===3&&down?`Color the whole area with ${c[0]}. While it’s damp, add ${c[1]} to about half, then ${c[2]} in the shadows. Blend each edge with the lighter marker.`:`Use in order: ${c.join(', ')}. Overlap each pair while the ink is damp. Blend each edge with the lighter marker.`};
+// One blend: a full-width band that opens to show marker names and how to lay it down.
+const panel=k=>{const c=k.split('-');return `<div class="pp"><div class="nm">${c.map(x=>`<span><b>${x}</b> ${esc(by[x].n)}</span>`).join('')}</div><p>${stepText(c)}</p></div>`};
+// Dark or light text, whichever reads better on a marker color.
+const on=m=>{const [r,g,b]=m.css.match(/\d+/g).map(v=>lin(v/255));return .2126*r+.7152*g+.0722*b>.18?'#111':'#fff'},chip=c=>`background:${by[c].css};color:${on(by[c])}`;
+const row=(cs,open,l)=>{const k=cs.join('-');return `<div class="rw">${l?`<p class="lb">${l}</p>`:''}<button class="bl" data-pb="${k}" aria-expanded="${!!open}"><i style="background:${grad(cs)}"></i><span class="sl${cs.length>4?' many':''}">${cs.map(c=>`<b style="${chip(c)}">${c}</b>`).join('')}</span></button>${open?panel(k):''}</div>`};
 const RAIN='R014 YR112 YR59 Y26 Y19 YG610 G313 BG011 BV38 BV015 V112 RV09'.split(' ');
-const hero=()=>{const c=st.cur,t=st.tab,own=t==='sur'?st.sur:t==='pal'?st.pal&&fill(palNow()||PAL[0]).map(x=>x.u):null,flatOn=['home','pal','sur'].includes(t)||!c;
- $('how').hidden=flatOn;$('hero').classList.toggle('hp',flatOn);
- if(flatOn){$('hero').style.background=flat(own||RAIN);$('caps').innerHTML=(own||[]).map(x=>`<div class="cap"><b>${x}</b></div>`).join('');return}
- $('hero').style.background=grad(c);$('caps').innerHTML=c.map(x=>`<div class="cap"><b>${x}</b>${esc(by[x].n)}</div>`).join('');
- $('steps').textContent=stepText(c);
- document.querySelectorAll('[data-bl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bl===c.join('-')))};
-const cell=(m,p)=>`<button class="m" data-m="${m.c}"${p===undefined?'':` aria-pressed="${p}"`} lang="en">${dot(m)}<b>${m.c}</b><small>${esc(m.n)}</small></button>`;
-const surp=()=>{$('sur').innerHTML=st.sur?`<h2>Surprise me</h2><p class="dim">Tap a color to lock it, then shuffle the rest.</p><div class="lk">${st.sur.map(c=>`<button data-lk="${c}" aria-pressed="${!!st.lock[c]}" aria-label="${c} ${esc(by[c].n)}"><i style="background:${by[c].css}"></i><span><b>${c}</b><br>${st.lock[c]?'Locked':'Lock'}</span></button>`).join('')}</div><div class="row"><button class="on" data-shuf="1">Shuffle</button><button data-pal="surprise">See blends</button></div>`:''};
+const cell=(m,p)=>`<button class="m" data-m="${m.c}"${p===undefined?'':` aria-pressed="${p}"`}>${dot(m)}<b>${m.c}</b><small>${esc(m.n)}</small></button>`;
+const strips=c=>`<span class="st">${c.map(x=>`<i style="background:${by[x].css}"></i>`).join('')}</span><span class="cs">${c.map(x=>`<span>${x}</span>`).join('')}</span>`;
+const surp=()=>{$('sur').innerHTML=st.sur?`<div class="lk">${st.sur.map(c=>`<button data-lk="${c}" aria-pressed="${!!st.lock[c]}" aria-label="${c} ${esc(by[c].n)}" style="${chip(c)}"><b>${c}</b>${st.lock[c]?'Locked':'Lock'}</button>`).join('')}</div><div class="row in"><button data-shuf="1">Shuffle</button><button data-pal="surprise">See blends</button></div>`:'<p class="msg">Tick at least five markers to shuffle.</p>'};
 const palList=()=>{const F=['All',...new Set(PAL.map(p=>p.g))],l=PAL.filter(p=>st.pf==='All'||p.g===st.pf);
- $('s-pal').innerHTML=`<h2>Palettes</h2><p class="dim">Each one is a set of colors for a whole page. Open it to see blends for every color.</p><div class="row" role="group" aria-label="Filter palettes">${F.map(f=>`<button class="t" data-pf="${f}" aria-pressed="${f===st.pf}">${f}</button>`).join('')}</div><div class="list" style="gap:20px 16px">${l.map(p=>{const c=fill(p).map(x=>x.u);return `<div class="pc"><div class="pt"><button class="po" data-pal="${p.id}">${esc(p.n)}</button></div><button class="po" data-pal="${p.id}" tabindex="-1" aria-hidden="true"><span class="st">${c.map(x=>`<i style="background:${by[x].css}"></i>`).join('')}</span><span class="cs">${c.map(x=>`<span>${x}</span>`).join('')}</span></button></div>`}).join('')}</div>`};
-const palOpen=p=>{$('s-pal').innerHTML=`<div class="row" style="justify-content:space-between"><button data-back="1">${p.id==='surprise'?'Back to Surprise me':'All palettes'}</button></div><h2>${esc(p.n)}</h2><p class="dim">Tap a blend to see how to lay it down. Tap a color to fold it away.</p><div class="row"><button data-all="1">Collapse all</button><button data-all="0">Expand all</button></div>`+fill(p).map(({c,u})=>{const t=three(u),k=p.id+'-'+c,shut=!!st.shut[k];return `<div class="co"><button class="ch tg" data-tg="${k}" aria-expanded="${!shut}" aria-controls="cb-${k}">${dot(by[u])}<div><b>${u}</b> ${esc(by[u].n)}${u!==c?`<br><span class="dim">Closest you have to ${c} ${esc(by[c].n)}</span>`:''}</div></button><div class="cb" id="cb-${k}"${shut?' hidden':''}><div class="list">${t.map(([l,x])=>`<div><p class="lv">${l}</p><button class="bl" data-pb="${x.join('-')}" aria-expanded="false"><i style="background:${grad(x)}"></i><span>${x.map(y=>`<b>${y}</b>`).join('')}</span></button></div>`).join('')||`<p class="warn">No smooth blend for ${u} in this set.</p>`}</div><button data-more="${u}">More ${u} blends</button></div></div>`}).join('')};
-const GO=[['blend','Start with a marker','Pick one and see its blends',()=>grad(['BV58','B111','B114'])],['between','Go between two colors','Find the markers that connect them',()=>grad(['Y19','YR59','RV111'])],['pal','Browse palettes','47 themes, from holidays to moods',()=>flat(['R23','RV17','Y06','YG66'])],['sur','Surprise me','Shuffle five random colors',()=>flat(['YR312','BV414','RV18','V32','WG38'])]];
-const D={home(){$('go').innerHTML=GO.map(([t,n,d,g])=>`<button class="go" data-go="${t}"><i style="background:${g()}"></i><span><b>${n}</b><span class="dim">${d}</span></span></button>`).join('')},
+ $('s-pal').innerHTML=`<h1>Palettes</h1><div class="row in gap" role="group" aria-label="Filter palettes">${F.map(f=>`<button class="f" data-pf="${f}" aria-pressed="${f===st.pf}">${f}</button>`).join('')}</div><div class="pl">${l.map(p=>`<div class="pc"><button class="po" data-pal="${p.id}" tabindex="-1" aria-hidden="true"><span class="st">${fill(p).map(x=>`<i style="background:${by[x.u].css}"></i>`).join('')}</span></button><div class="pt"><button class="po" data-pal="${p.id}"><h2>${esc(p.n)}</h2></button></div></div>`).join('')||'<p>No favorites yet.</p>'}</div>`};
+const palOpen=p=>{const c=fill(p);$('s-pal').innerHTML=`<div class="row in" style="padding-top:20px;justify-content:space-between"><button data-back="1">${p.id==='surprise'?'Back to Surprise me':'All palettes'}</button></div><h1>${esc(p.n)}</h1>${strips(c.map(x=>x.u))}<div class="row in" style="padding-block:18px 26px"><button data-all="1">Collapse all</button><button data-all="0">Expand all</button></div>`+c.map(({c,u})=>{const t=three(u),k=p.id+'-'+c,shut=!!st.shut[k];return `<div class="co"><button class="tg" data-tg="${k}" aria-expanded="${!shut}" aria-controls="cb-${k}">${dot(by[u])}<div><h2>${u} ${esc(by[u].n)}</h2>${u!==c?`<span class="soft">Closest you have to ${c} ${esc(by[c].n)}</span>`:''}</div></button><div class="cb" id="cb-${k}"${shut?' hidden':''}>${t.map(([l,x])=>row(x,0,l)).join('')||`<p class="msg">No good blend for ${u} in this set.</p>`}<div class="mo"><button data-more="${u}">More ${u} blends</button></div></div></div>`}).join('')};
+const GO=[['blend','Start with a marker',()=>grad(['CG02','CG25','WG38'])],['between','Go between two colors',()=>grad(['CG01','CG28'])],['pal','Browse palettes',()=>flat(['CG01','CG02','CG24','CG25','CG28','WG38'])],['sur','Surprise me',()=>flat(['CG24','CG01','CG28','CG02','WG38'])]];
+const D={home(){$('rain').style.background=flat(RAIN);$('go').innerHTML=GO.map(([t,n,g])=>`<button class="go" data-go="${t}"><i style="background:${g()}"></i><span>${n}</span></button>`).join('')},
  sur(){if(!st.sur||!st.sur.every(has))shuffle();surp()},
- pal(){const p=palNow();p?palOpen(p):palList()},blend(){pick('p-sel',st.sel,'Starting marker');$('soft').hidden=!st.sel;if(!st.sel){st.cur=null;$('trios').innerHTML='';return}seg('soft',[[0,'Soft'],[1,'Medium'],[2,'Bold']],st.soft,'soft');const t=trios(st.sel,st.soft);if(!t.some(x=>x.join()===st.cur?.join()))st.cur=t[0]||st.cur;
-  $('trios').innerHTML=t.length?t.map(strip).join(''):`<p class="warn">No smooth three-marker blend for ${st.sel} at this contrast. Try another contrast setting, or use Between to choose both ends yourself.</p>`},
- between(){pick('p-a',st.a,'From');pick('p-b',st.b,'To');$('ns').hidden=!(st.a&&st.b);if(!st.a||!st.b){st.cur=null;$('note').textContent='Choose both markers to see what goes between them.';return}seg('ns',[1,2,3,4].map(n=>[n,n+' between']),st.n,'n');st.cur=between(st.a,st.b,st.n);
-  let w=0,at='';st.cur.forEach((c,i)=>{const n=st.cur[i+1];if(n){const d=dist(by[c].lab,by[n].lab);if(d>w){w=d;at=c+' and '+n}}});
-  $('note').textContent=st.a===st.b?'Pick two different markers.':w>.17?`The biggest jump is ${at}. ${st.n<4?'Add another marker in between, or test':'Test'} that join on scrap paper first.`:'Every step is a small one, so this should blend smoothly.'}};
-const draw=()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===(st.tab==='pal'&&st.pal==='surprise'?'sur':st.tab)));document.querySelector('nav').hidden=st.tab==='home';for(const t in D)$('s-'+t).hidden=t!==st.tab;D[st.tab]();hero()};
+ pal(){const p=palNow();p?palOpen(p):palList()},
+ blend(){const s=st.sel;$('h-blend').innerHTML=s?`${s}<br>${esc(by[s].n)}`:'Pick a marker';$('top').className=s?'on':'';$('top').style.cssText=s?chip(s):'';$('p-sel').textContent=s?'Change marker':'Choose a marker';$('soft').hidden=!s;if(!s){$('trios').innerHTML='';return}
+  seg('soft',[[0,'Soft'],[1,'Medium'],[2,'Bold']],st.soft,'soft');const t=trios(s,st.soft);
+  $('trios').innerHTML=t.length?t.map((x,i)=>row(x,!i)).join(''):`<p class="msg">No blend for ${s} at this contrast. Try another contrast, or use Between.</p>`},
+ between(){pick('p-a',st.a,'From');pick('p-b',st.b,'To');const ok=st.a&&st.b&&st.a!==st.b;$('ns').hidden=$('nl').hidden=!ok;$('path').innerHTML='';if(!ok){$('note').textContent=st.a&&st.b?'Pick two different markers.':'Choose two markers.';return}
+  seg('ns',[1,2,3,4].map(n=>[n,n]),st.n,'n');const p=between(st.a,st.b,st.n);$('path').innerHTML=row(p,1);
+  let w=0,at='';p.forEach((c,i)=>{const n=p[i+1];if(n){const d=dist(by[c].lab,by[n].lab);if(d>w){w=d;at=c+' and '+n}}});
+  $('note').textContent=w>.17?`Biggest jump: ${at}. ${st.n<4?'Add another marker, or test':'Test'} it on scrap paper first.`:'Small steps. This should blend well.'}};
+const draw=()=>{document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===(st.tab==='pal'&&st.pal==='surprise'?'sur':st.tab);b.setAttribute('aria-selected',on);if(on){const n=document.querySelector('nav');n.scrollLeft=b.offsetLeft-n.clientWidth/2+b.offsetWidth/2}});document.querySelector('nav').hidden=st.tab==='home';document.body.classList.toggle('home',st.tab==='home');for(const t in D)$('s-'+t).hidden=t!==st.tab;D[st.tab]()};
 // ---- picker ----
-let target='sel';const openPick=t=>{target=t;$('q').value='';grid();$('dlg').showModal();$('dlg').scrollTop=0};const grid=()=>{const q=$('q').value.trim().toLowerCase(),f=$('fam').value,l=M.filter(m=>has(m.c)&&(!f||m.f===f)&&(!q||(m.c+' '+m.n).toLowerCase().includes(q)));$('dg').innerHTML=l.map(m=>cell(m)).join('')||'<p style="grid-column:1/-1">No marker matches that.</p>'};
+let target='sel';const openPick=t=>{target=t;$('q').value='';grid();$('dlg').showModal();$('dlg').scrollTop=0};const grid=()=>{const q=$('q').value.trim().toLowerCase(),f=$('fam').value,l=M.filter(m=>has(m.c)&&(!f||m.f===f)&&(!q||(m.c+' '+m.n).toLowerCase().includes(q)));$('pk').hidden=true;$('dg').className=q?'grid':'wall';$('dg').innerHTML=l.map(m=>q?cell(m):`<button data-m="${m.c}" aria-pressed="false" aria-label="${m.c} ${esc(m.n)}" style="${chip(m.c)}"></button>`).join('')||'<p style="grid-column:1/-1">No matches. Try a code, like B111.</p>'};
 $('fam').innerHTML='<option value="">All colors</option>'+order.map(f=>`<option value="${f}">${FN[f]}</option>`).join('');
 for(const [i,t] of [['p-sel','sel'],['p-a','a'],['p-b','b']])$(i).onclick=()=>openPick(t);
 $('q').oninput=$('fam').onchange=grid;$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
-$('dg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;st[target]=b.dataset.m;if(target==='sel')st.cur=null;$('dlg').close();draw();scrollTo(0,0)};
+const take=c=>{st[target]=c;$('dlg').close();draw();scrollTo(0,0)};
+// On the wall, the first tap names the color and Choose takes it. In search results the name is already there.
+$('dg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const c=b.dataset.m;if($('dg').className==='grid')return take(c);
+ $('dg').querySelectorAll('[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('pk').hidden=false;$('pk').innerHTML=`${dot(by[c])}<span role="status"><b>${c}</b> ${esc(by[c].n)}</span><button id="pick-go">Choose</button>`;$('pick-go').onclick=()=>take(c)};
 // ---- events ----
 let ly=0;document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.home){st.tab='home';st.pal=null;draw();scrollTo(0,0)}
  else if(d.go){st.tab=d.go;st.pal=null;draw();scrollTo(0,0);if(d.go==='blend'&&!st.sel)openPick('sel')}
- else if(d.tab){st.tab=d.tab;if(st.pal==='surprise')st.pal=null;draw()}
- else if(d.k){st[d.k]=d.k==='show'?d.v:+d.v;if(d.k==='soft')st.cur=null;draw();document.querySelector(`[data-k="${d.k}"][data-v="${d.v}"]`)?.focus()}
- else if(d.bl){st.cur=d.bl.split('-');hero();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ else if(d.tab){st.tab=d.tab;if(st.pal==='surprise')st.pal=null;draw();scrollTo(0,0)}
+ else if(d.k){st[d.k]=d.k==='show'?d.v:+d.v;draw();document.querySelector(`[data-k="${d.k}"][data-v="${d.v}"]`)?.focus()}
  else if(d.pf){st.pf=d.pf;draw();document.querySelector(`[data-pf="${d.pf}"]`)?.focus()}
  else if(d.pal){ly=scrollY;st.pal=d.pal;st.tab='pal';draw();scrollTo(0,0)}
- else if(d.shuf){shuffle();surp();hero();document.querySelector('[data-shuf]')?.focus()}
+ else if(d.shuf){shuffle();surp();document.querySelector('[data-shuf]')?.focus()}
  else if(d.lk){if(st.lock[d.lk])delete st.lock[d.lk];else st.lock[d.lk]=1;surp();document.querySelector(`[data-lk="${d.lk}"]`)?.focus()}
  else if(d.back){if(st.pal==='surprise')st.tab='sur';st.pal=null;draw();scrollTo(0,ly)}
  else if(d.tg||d.all){document.querySelectorAll(d.tg?`[data-tg="${d.tg}"]`:'[data-tg]').forEach(t=>{const shut=d.tg?t.getAttribute('aria-expanded')==='true':d.all==='1';st.shut[t.dataset.tg]=shut;t.setAttribute('aria-expanded',!shut);t.nextElementSibling.hidden=shut})}
- else if(d.more){st.sel=d.more;st.cur=null;st.tab='blend';draw();scrollTo(0,0)}
- else if(d.pb){const o=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.pp').forEach(x=>x.remove());document.querySelectorAll('[data-pb]').forEach(x=>x.setAttribute('aria-expanded','false'));
-  if(!o){b.setAttribute('aria-expanded','true');b.insertAdjacentHTML('afterend',`<div class="pp"><p>${stepText(d.pb.split('-'))}</p></div>`)}}
-});
+ else if(d.more){st.sel=d.more;st.tab='blend';draw();scrollTo(0,0)}
+ else if(d.pb){const o=b.getAttribute('aria-expanded')==='true',y=b.getBoundingClientRect().top;document.querySelectorAll('.pp').forEach(x=>x.remove());document.querySelectorAll('[data-pb]').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(!o){b.setAttribute('aria-expanded','true');b.insertAdjacentHTML('afterend',panel(d.pb))}scrollBy(0,b.getBoundingClientRect().top-y)}
+ });
 // ---- start ----
 draw();
 }</script></body></html>
