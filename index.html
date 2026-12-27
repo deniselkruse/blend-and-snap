@@ -28,7 +28,7 @@ button.f{color:var(--dim)}button.f[aria-pressed=true]{color:var(--ink)}
 #s-plan button{min-height:0;padding:0}#pt{display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad) var(--g)}#pt h1{font-size:48px;padding:0;text-indent:-.03em}#pt div{display:flex}#s-plan #pt button{width:48px;height:48px;font-size:28px;font-weight:300;line-height:1}#s-plan #pt button+button{width:36px;text-align:right}
 .pr{position:relative;margin-bottom:var(--g)}.pr:last-child{margin-bottom:calc(var(--g) - 20px)}.pr div{display:grid;grid-template-columns:repeat(3,1fr)}#s-plan .pr button{display:grid;align-content:start;text-align:left;height:var(--rh);font:500 13px/1 'Plus Jakarta Sans',system-ui,sans-serif}.pr button i{display:block;height:calc(var(--rh) - 30px)}.pr button span{padding:9px 0 0 var(--pad)}#pn.mx .pr button i{background:none!important}.pr>b{position:absolute;top:0;left:0;right:0;height:calc(var(--rh) - 30px);z-index:-1}.pr>u{position:absolute;right:var(--pad);top:12px;font:600 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;pointer-events:none}#pn{position:relative;z-index:0}
 #pc{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:20px 0 16px}#ps{position:relative;display:flex;height:64px;touch-action:none;cursor:pointer}#ps i{flex:1}#ps span{position:absolute;top:-11px;bottom:-11px;width:5px;margin-left:-2.5px;background:var(--ink);pointer-events:none}
-#pd{padding:calc(var(--g) - 32px) var(--pad) 0}#pd input{height:46px;padding:0;cursor:pointer}#pd input::-webkit-slider-runnable-track{height:14px;background:linear-gradient(90deg,#77787a,#a0a3a6 40%,#55595a 75%,#2f3031)}#pd input::-webkit-slider-thumb{-webkit-appearance:none;width:5px;height:34px;margin-top:-10px;background:var(--ink)}#pd input::-moz-range-track{height:14px;background:linear-gradient(90deg,#77787a,#a0a3a6 40%,#55595a 75%,#2f3031)}#pd input::-moz-range-thumb{width:5px;height:34px;border:0;border-radius:0;background:var(--ink)}#pd p{display:flex;justify-content:space-between;font-size:13px;line-height:1.4;color:var(--dim)}
+#pd{display:grid;align-items:center;font-size:14px;line-height:1;color:var(--dim)}#pd[hidden]{display:none}#pd input{height:46px;margin:0;padding:0;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath fill='%23A0A3A6' d='M0 11L100 0V12H0Z'/%3E%3C/svg%3E") center/100% 12px no-repeat}#pd input::-webkit-slider-runnable-track{height:46px;background:none}#pd input::-webkit-slider-thumb{-webkit-appearance:none;width:6px;height:28px;margin-top:9px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13.40 3.5 2.8 17' preserveAspectRatio='none'%3E%3Cpath fill='%23EFEFEC' transform='rotate%2890%29' d='M3.5 13.02L4.71 13.17L5.93 13.28L7.14 13.36L8.36 13.4L9.57 13.4L10.79 13.38L12 13.33L13.21 13.25L14.43 13.15L15.64 13.02L16.86 12.87L18.07 12.7L19.29 12.5L20.5 12.23L20.5 11.77L19.29 11.5L18.07 11.3L16.86 11.13L15.64 10.98L14.43 10.85L13.21 10.75L12 10.67L10.79 10.62L9.57 10.6L8.36 10.6L7.14 10.64L5.93 10.72L4.71 10.83L3.5 10.98Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}#pd input::-moz-range-track{height:46px;background:none}#pd input::-moz-range-thumb{width:6px;height:28px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13.40 3.5 2.8 17' preserveAspectRatio='none'%3E%3Cpath fill='%23EFEFEC' transform='rotate%2890%29' d='M3.5 13.02L4.71 13.17L5.93 13.28L7.14 13.36L8.36 13.4L9.57 13.4L10.79 13.38L12 13.33L13.21 13.25L14.43 13.15L15.64 13.02L16.86 12.87L18.07 12.7L19.29 12.5L20.5 12.23L20.5 11.77L19.29 11.5L18.07 11.3L16.86 11.13L15.64 10.98L14.43 10.85L13.21 10.75L12 10.67L10.79 10.62L9.57 10.6L8.36 10.6L7.14 10.64L5.93 10.72L4.71 10.83L3.5 10.98Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 #pf{display:flex;align-items:center;gap:20px;padding:calc(var(--g) - 20px) var(--pad) 0}#pf label,#pz label{flex:1;display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border:1px solid #6b6b66;border-radius:3px;cursor:text}#pf label:focus-within,#pz label:focus-within{border-color:var(--ink)}#pf svg,#pz svg{flex:none}#pf input,#pz input{flex:1;min-width:0;height:54px;padding:0;outline:0}#s-plan #pf button{height:56px}#pr{padding:0 var(--pad)}#s-plan #pr button{display:flex;align-items:center;gap:14px;width:100%;height:52px;text-align:left}#pr i{flex:none;width:32px;height:32px}
 #pw{width:min(760px,100%);max-width:100%;margin:auto auto 0;border:0;padding:0}#pw button{padding:0}#pw .pv{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:150px;padding:20px var(--pad);font:400 44px/1 Gloock,Georgia,serif;letter-spacing:-.03em}.pv small{display:block;font-size:22px;letter-spacing:0;margin-top:5px}#pw .pl{display:grid;grid-template-columns:repeat(5,1fr)}#pw .pl button{height:68px;padding:0 0 10px 10px;display:flex;align-items:flex-end;font:500 12px/1 'Plus Jakarta Sans',system-ui,sans-serif}#pw .pl button:nth-child(5n+1){padding-left:var(--pad)}#pw .pz{display:flex;justify-content:space-between;padding:8px var(--pad) 14px}#pw .pz button{height:52px}
 @media(min-width:768px){#s-plan{max-width:1100px}}
@@ -97,9 +97,10 @@ header{display:flex;align-items:center;height:64px;padding:0 var(--pad)}header b
 .mo{padding:0 var(--pad) var(--g)}.lk{display:flex;margin-bottom:calc(var(--g) - 13px)}.lk button{flex:1;border:0;padding:0 0 18px;height:220px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:14px;line-height:1.4}.lk b{font-weight:600}.sa{display:grid;grid-template-columns:1fr 1fr 1fr;padding:0 var(--pad)}.sa button{height:64px;padding:0;display:flex;align-items:center;font-size:17px}.sa button:nth-child(2){justify-content:center}.sa button:nth-child(3){justify-content:flex-end}.sa :disabled{opacity:.3}.sa .go1{animation:sp .55s cubic-bezier(.3,.7,.2,1)}@keyframes sp{from{transform:rotate(-360deg)}}@media(hover:hover){.lk button:hover{text-decoration:underline}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:14px 8px}.m{border:0;padding:0 0 6px;font-size:14px;line-height:1.3;display:grid;align-content:start;text-align:left;gap:3px}.m .dot{width:100%;height:64px}.m small{font-size:13px;overflow-wrap:break-word;hyphens:auto}.m b{font-weight:600}
 .bw{display:flow-root}.bw .bd{height:76px;margin-bottom:40px}.bw .bd[aria-expanded=true]{height:200px}.bw .bd b{top:100%;bottom:auto;right:0;background:none;padding:14px var(--pad) 0;font-size:24px;text-align:left}@media(min-width:768px){.bw .bd{height:120px}.bw .bd[aria-expanded=true]{height:260px}}
+.bf{display:flex;gap:18px}.sa .bf button{width:34px;justify-content:flex-start}.fw{transform:scaleX(-1)}
 </style>
 <section id="s-pal" hidden></section><section id="s-sur" hidden><h1 class="tt">Random</h1><div id="sur"></div></section>
-<section id="s-plan" hidden><div id="pt"><h1>Plan</h1><div><button data-q="-" aria-label="Fewer rows"><svg class="ic" width="21.2" height="3.5" viewBox="3.5 10.6 17 2.8" aria-hidden="true"><use href="#i-minus"/></svg></button><button data-q="+" aria-label="More rows"><svg class="ic" width="21.2" height="21.2" viewBox="3.5 3.5 17 17" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div id="pn"></div><div id="pc"><div id="ps" role="slider" tabindex="0" aria-label="Color" aria-valuemin="1"></div></div><div id="pd"><input id="pg" type="range" min="4" max="20" step="1" aria-label="Shading, soft to bold"><p><span>Soft</span><span>Bold</span></p></div><div id="pf"><label><svg class="ic" width="21.1" height="21.7" viewBox="2.42 1.85 19.14 19.7" aria-hidden="true"><use href="#i-search"/></svg><input id="pq" type="search" aria-label="Search for a marker by code or name" autocomplete="off" enterkeyhint="search"></label><button data-q="v" id="pvw"></button></div><div id="pr"></div></section>
+<section id="s-plan" hidden><div id="pt"><h1>Plan</h1><div><button data-q="-" aria-label="Fewer rows"><svg class="ic" width="21.2" height="3.5" viewBox="3.5 10.6 17 2.8" aria-hidden="true"><use href="#i-minus"/></svg></button><button data-q="+" aria-label="More rows"><svg class="ic" width="21.2" height="21.2" viewBox="3.5 3.5 17 17" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div id="pn"></div><div id="pc"><div id="ps" role="slider" tabindex="0" aria-label="Color" aria-valuemin="1"></div></div><div id="pd"><input id="pg" type="range" min="4" max="20" step="1" aria-label="Shading, soft to bold"></div><div id="pf"><label><svg class="ic" width="21.1" height="21.7" viewBox="2.42 1.85 19.14 19.7" aria-hidden="true"><use href="#i-search"/></svg><input id="pq" type="search" aria-label="Search for a marker by code or name" autocomplete="off" enterkeyhint="search"></label><button data-q="v" id="pvw"></button></div><div id="pr"></div></section>
 <dialog id="pw" aria-label="Marker"></dialog>
 
 </main>
@@ -107,8 +108,8 @@ header{display:flex;align-items:center;height:64px;padding:0 var(--pad)}header b
 dialog{background:var(--bg);color:var(--ink)}#dlg{width:min(760px,100%);max-width:100%;height:92dvh;max-height:92dvh;margin:auto auto 0;border:0;padding:0}dialog::backdrop{background:#000b}
 #dh{background:var(--bg);padding:0 var(--pad) 10px}#dh div{display:flex;gap:10px;align-items:center}#dh h2{flex:1}#fam{flex:0 0 42%}#dg.grid{padding:12px var(--pad) 28px;grid-auto-rows:max-content}#dlg{overflow:hidden}#dlg[open]{display:flex;flex-direction:column}#rd{display:flex;align-items:flex-start;gap:4px;min-height:132px;padding:16px var(--pad);font:400 46px/1 Gloock,Georgia,serif;letter-spacing:-.03em}#rd span{flex:1;align-self:flex-end}#rd small{display:block;font-size:24px;letter-spacing:0;margin-top:4px}#rd button{border:0;background:none;color:inherit;padding:0 10px;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif}#rd #dx{font-size:30px;font-weight:300}#dg{flex:1;min-height:0}#dg.grid{overflow-y:auto;align-content:start}#dg.wall{display:grid;grid-template-columns:repeat(16,1fr);grid-auto-rows:1fr;touch-action:none;cursor:crosshair}#dg.few{grid-template-columns:repeat(6,1fr)}.wall button{border:0;padding:0;min-height:0}.wall button:focus-visible{opacity:.6}
 /* Buttons and fields carry empty space inside their tap area. These take it back off, so the space you see is --g everywhere. */
-#s-pal h1,#s-sur h1,#s-mine h1,#s-saved h1,#s-plan #pt{padding:20px var(--pad) calc(var(--g) - 8px)}#s-pal h1,#s-sur h1,#s-mine h1,#s-saved h1{font-size:48px;text-indent:-.03em}#s-pal .bar+h1{padding-top:32px}#s-pal .bar{align-items:center}#s-pal .bar .star{padding-block:0}
-#s-plan .pr{margin-bottom:calc(var(--g) - 10px)}#s-plan .pr:last-child{margin-bottom:calc(var(--g) - 20px)}#s-plan #pd{padding-top:calc(var(--g) - 16px)}#s-plan #pf{padding-top:calc(var(--g) - 5px)}
+#s-pal h1,#s-sur h1,#s-mine h1,#s-saved h1,#s-plan #pt{padding:20px var(--pad) calc(var(--g) - 8px)}#s-pal h1,#s-sur h1,#s-mine h1,#s-saved h1{font-size:48px;text-indent:-.03em}#s-pal .bar+h1{padding-top:32px}#s-pal .bar{align-items:center}#ph{display:flex;align-items:center;padding:20px var(--pad) calc(var(--g) - 8px)}#s-pal #ph h1{padding:0}#ph .ar{width:48px;height:48px}#s-pal [hidden]{display:none!important}#s-pal .bar .star{padding-block:0}
+#s-plan .pr{margin-bottom:calc(var(--g) - 10px)}#s-plan .pr:last-child{margin-bottom:calc(var(--g) - 20px)}#s-plan #pd{padding:calc(var(--g) - 23px) var(--pad) 0}#s-plan #pf{padding-top:calc(var(--g) - 7px)}
 #pL .th{margin-bottom:calc(var(--g) - 22px)}#pL>.th:first-child{margin-top:-11px}
 #s-pal .bar[style*="padding-block"]{padding-block:calc(var(--g) - 30px) calc(var(--g) - 29px)!important}.co .mo{margin-top:-17px;padding-bottom:calc(var(--g) - 30px)}
 #s-saved .ed{margin-top:-17px;padding-bottom:calc(var(--g) - 16px)}#s-saved #where{padding-top:0!important}#s-mine .gap{margin-top:-15px;padding-bottom:calc(var(--g) - 30px)}#s-mine .seg{margin-bottom:calc(var(--g) - 17px)}
@@ -144,6 +145,14 @@ Pastel Spooky:YR59 RV17 V22 V14 G34 BGY24
 Day of the Dead:Y19 YR112 RV111 V013 BG011 120
 Diwali:YR112 Y111 RV212 V112 R016 Y26
 Thanksgiving Table:Y45 Y410 YR015 YR215 YG212 E415
+Sugar Cookies:Y34 R23 G34 Y02 E46 B03
+Mulled Wine:R215 R016 YR015 Y59 E515 R57
+Winter Lights:R014 Y27 G312 BV311 V013 Y00
+Silver and Blue:WG10 GG24 BGY15 BV35 BV310 BV311
+Witchy Woods:V416 V013 G313 120 YR313 E011
+Cinco de Mayo:G312 R014 Y17 RV111 BG011 FY01
+Rosh Hashanah:Y28 R016 Y02 YG413 BV310 Y00
+May Day:R22 Y14 YG66 V22 YR59 G36
 #Occasions
 Birthday Party:Y06 YR59 RV09 V46 BV38 BG311
 Baby Shower:Y00 YR04 R22 V22 BV32 G41
@@ -155,6 +164,10 @@ Golden Anniversary:Y34 Y07 Y26 Y29 Y216 E415
 Graduation:BV013 BV310 Y19 Y26 CG02 120
 Bridal Lilac:RV01 V13 V14 V08 G24 Y62
 Kids Party:R112 Y19 G311 B111 V112 YR112
+Prom Night:V416 V010 RV35 GG10 R38 120
+Beach Wedding:Y00 E44 BG04 YR58 B08 E19
+Picnic Day:R014 Y00 Y17 YG611 B06 YR313
+Slumber Party:RV35 R25 BV05 Y02 V216 YR11
 #Seasons
 Springtime:R23 RV17 YR59 Y06 YG66 V22
 Cherry Blossom:R23 RV05 R25 R28 E97 G34
@@ -168,6 +181,14 @@ Apple Orchard:R016 R112 Y26 YG510 G313 E614
 Pumpkin Patch:YR112 YR213 Y416 YG413 E415 Y34
 Winter Woods:BV31 B27 B411 G316 E311 E313
 First Frost:WG10 BV35 B05 B311 V34 CG17
+Fresh Rain:BV32 G012 G114 G49 Y02 WG08
+Tulip Rows:R012 FY01 Y17 RV08 V013 G310
+Pool Day:B21 BG19 B09 Y17 YR513 Y00
+Firefly Evening:Y17 YG211 G316 B415 RV515 120
+Golden Hour:Y02 Y26 FY01 R013 R413 RV515
+Rust and Moss:YR215 YR213 YG212 G316 E26 E515
+Harvest Plum:E515 R59 YR515 Y27 YG015 E14
+Snowed In:RV01 BV31 BV15 E211 E415 R016
 #Nature
 Wildflower Meadow:Y17 YR111 RV28 BV28 YG29 G310
 Cottage Garden:R26 RV33 Y07 G44 YG413 BV28
@@ -190,6 +211,44 @@ Northern Lights:YG66 BG211 BG011 V112 BV015 B415
 Galaxy:BV26 RV311 V112 V416 BV015 120
 Sunrise:Y34 Y06 YR57 R25 V14 BV35
 Moonlight:V32 V34 BV48 BV115 B415 120
+Peacock:B114 B115 BG212 YG611 Y28 V416
+Hummingbird:G312 G47 R012 RV316 BG011 E22
+Monstera:YG66 G310 G313 WG38 Y34 YR312
+River Stones:YGY11 E011 BGY18 E511 GG12 WG38
+Orchid House:R50 RV08 RV314 RV316 YG06 G313
+Bluebell Wood:V22 V412 BV210 G49 G313 E314
+Autumn Fox:YR111 YR215 Y62 E515 120 E211
+Seashells:WG10 YR06 YR57 E14 RV35 BG310
+Storm Front:GG10 BGY15 BGY35 BGY38 YG012 120
+Cotton Candy Sky:R23 RV25 BV26 BV35 Y62 V32
+Blood Moon:120 E515 R016 R013 Y410 R215
+Clear Morning:Y00 B21 BV35 B09 Y03 E44
+#Food
+Farmers Market:R014 YR19 Y17 G410 G313 RV316
+Ice Cream Parlor:R23 Y34 G34 YR314 R210 RV35
+Citrus Squeeze:Y17 Y26 FY01 FY02 YG610 Y34
+Berry Smoothie:R23 R28 R212 RV316 V416 YG29
+Avocado Toast:Y03 YG012 G310 G316 Y413 E515
+Sushi Night:YR511 Y00 WG38 YG510 R012 Y26
+Macarons:RV04 V14 G34 Y02 BV35 E46
+Pumpkin Spice:Y42 Y311 YR515 R215 E515 Y27
+Watermelon Slice:R23 R112 R014 YG66 G312 120
+Blueberry Pancakes:Y42 Y311 YR314 V38 BV015 Y07
+Taco Stand:Y19 R012 G410 Y415 E515 Y34
+Honey and Fig:Y06 Y28 Y416 R514 R57 YG312
+#Travel
+Santorini:Y00 B02 B111 B115 YR57 E22
+Tuscany:Y59 YR515 YG212 E22 E515 G316
+Marrakech:R013 Y28 BG314 R514 B115 Y55
+Kyoto Spring:R23 RV17 G49 YG414 R016 YGY11
+Paris Rooftops:BGY13 YGY13 E211 BGY25 YR45 WG38
+Havana:BG311 YR511 Y17 RV111 G311 B015
+Icelandic Coast:120 BGY24 B03 WG10 YG413 BV315
+New Orleans:V416 G313 Y09 R413 B415 Y412
+Sahara Night:Y45 Y415 YR215 E515 BV414 120
+Amalfi Coast:Y17 B111 B115 YR511 Y00 G410
+London Fog:GG10 CG17 GG16 YGY17 R016 120
+Bali Morning:G44 G312 Y45 R46 Y02 E415
 #Moods
 Cozy Café:Y34 Y69 Y515 E58 E413 E614
 Retro 70s:Y45 Y29 YR015 YR215 YG212 E413
@@ -203,6 +262,16 @@ Coastal Calm:BV32 B05 BG19 B311 Y42 CG02
 Old Hollywood:120 R016 Y26 Y34 GG07 R215
 Fairytale:RV05 V22 BV05 G44 Y06 RV28
 Soft Neutrals:WG10 YGY11 E14 YR55 E311 BGY15
+Boho:YR515 Y49 YG414 Y69 R215 Y62
+Art Deco:120 Y28 G315 Y34 GG07 B415
+Pop Art:R012 Y17 BV310 RV111 120 Y00
+Vaporwave:RV08 V112 B06 V216 YR58 V416
+Quiet Library:E515 G316 R215 E211 Y42 GG15
+Soft Pastels:R23 Y03 G41 B02 V22 Y55
+Sea Glass:BV32 BG310 BG311 B28 Y34 B411
+Denim Days:V34 BV48 BV29 BV315 Y415 WG10
+Jewel Box:R015 V416 BV015 G313 Y29 120
+Midcentury:YR213 BG314 YG113 YR215 E515 Y62
 #Ukraine
 Ukrainian Flag:B09 B111 BV312 Y06 Y19 Y111
 Ukrainian Sunflowers:Y17 Y19 Y111 E415 G310 B09
@@ -296,9 +365,9 @@ const run=()=>{const {a,b,n}=st;if(a&&b)return a===b?[a]:a<b?between(a,b,n):betw
 // Plan: one hand-checked light, middle and dark set for each stripe on the strip. The first nine are greys and browns, then the color circle.
 const PT='CG02 CG24 GG07|YGY11 YGY17 YGY18|BGY02 BGY15 BGY18|CG28 BGY35 BGY38|E69 E58 E614|E14 E311 E313|E44 Y413 Y416|YR00 Y69 Y611|Y34 E26 E211|R16 R112 R015|YR511 R012 R016|YR511 R013 R016|YR57 YR513 YR215|E46 YR015 E415|YR17 YR112 YR314|YR07 YR111 YR314|YR07 Y213 Y416|YR07 YR213 Y416|E44 Y29 Y216|Y42 Y111 Y315|Y42 Y27 Y315|Y02 Y19 E212|Y14 YG113 YG212|Y03 YG012 YG212|YG66 YG510 YG212|YG66 G410 YG413|G36 G310 G313|BG24 G311 G313|BG211 BG212 G313|BG310 BG311 BG215|BG19 BG011 BG315|B05 B09 B315|BV58 B112 B015|BV58 B111 B015|BV310 BV311 V416|BV08 BV310 B115|BV28 BV013 V416|V412 V414 V416|V46 V010 V216|V14 V112 RV316|RV08 RV310 RV314|RV08 RV39 RV314|RV08 RV29 R59|RV17 R48 R215|RV17 R410 R215'.split('|').map(x=>x.split(' ')),PZ=9,PN=PT.length-PZ,PO=[0,3,-3,18,6,-6,21];
 st.pn={b:26,n:4,k:[],f:null,v:true,t:null};
-const pnOk=p=>p&&Number.isInteger(p.b)&&p.b>=0&&p.b<PT.length&&p.n>=2&&p.n<=7&&Array.isArray(p.k)&&p.k.length<=p.n&&p.k.every(x=>x===null||Array.isArray(x)&&x.length===3&&x.every(c=>by[c]))&&(p.f===null||!!by[p.f])&&(p.t===null||p.t>=4&&p.t<=20);
-const SK='blend-tab-1',sess=()=>{try{const {a,b,n,sur,lock,op,pn,hs}=st;sessionStorage.setItem(SK,JSON.stringify({a,b,n,sur,lock,op,pn,hs}))}catch{}};
-try{const o=JSON.parse(sessionStorage.getItem(SK))||{},ok=c=>c&&by[c]?c:null;st.a=ok(o.a);st.b=ok(o.b);if([1,2,3,4].includes(o.n))st.n=o.n;if(Array.isArray(o.sur)&&o.sur.length===5&&o.sur.every(ok)){st.sur=o.sur;st.lock=o.lock||{}}st.op=!!o.op;if(Array.isArray(o.hs)&&o.hs.every(x=>Array.isArray(x)&&x.length===5&&x.every(ok)))st.hs=o.hs;if(pnOk(o.pn))st.pn=o.pn}catch{}
+const pnOk=p=>p&&Number.isInteger(p.b)&&p.b>=0&&p.b<PT.length&&p.n>=1&&p.n<=7&&Array.isArray(p.k)&&p.k.length<=p.n&&p.k.every(x=>x===null||Array.isArray(x)&&x.length===3&&x.every(c=>by[c]))&&(p.f===null||!!by[p.f])&&(p.t===null||p.t>=4&&p.t<=20);
+const SK='blend-tab-1',sess=()=>{try{const {a,b,n,sur,lock,op,pn,hs,fw}=st;sessionStorage.setItem(SK,JSON.stringify({a,b,n,sur,lock,op,pn,hs,fw}))}catch{}};
+try{const o=JSON.parse(sessionStorage.getItem(SK))||{},ok=c=>c&&by[c]?c:null;st.a=ok(o.a);st.b=ok(o.b);if([1,2,3,4].includes(o.n))st.n=o.n;if(Array.isArray(o.sur)&&o.sur.length===5&&o.sur.every(ok)){st.sur=o.sur;st.lock=o.lock||{}}st.op=!!o.op;if(Array.isArray(o.hs)&&o.hs.every(x=>Array.isArray(x)&&x.length===5&&x.every(ok)))st.hs=o.hs;if(Array.isArray(o.fw)&&o.fw.every(x=>Array.isArray(x)&&x.length===5&&x.every(ok)))st.fw=o.fw;if(pnOk(o.pn))st.pn=o.pn}catch{}
 const flat=cs=>`linear-gradient(90deg,${cs.map((c,i)=>`${by[c].css} ${100*i/cs.length}% ${100*(i+1)/cs.length}%`).join(',')})`;
 const stepText=c=>{const L=c.map(x=>by[x].lab[0]),down=L.every((v,i)=>!i||v<L[i-1]);return c.length===3&&down?`Color the whole area with ${c[0]}. While it’s damp, add ${c[1]} to about half, then ${c[2]} in the shadows. Blend each edge with the lighter marker.`:`Use in order: ${c.join(', ')}. Overlap each pair while the ink is damp. Blend each edge with the lighter marker.`};
 // One blend: a full-width band that opens to show marker names and how to lay it down.
@@ -308,9 +377,9 @@ const on=m=>{const [r,g,b]=m.css.match(/\d+/g).map(v=>lin(v/255));return .2126*r
 const row=(cs,open,l)=>{const k=cs.join('-');return `<div class="rw">${l?`<p class="lb">${l}</p>`:''}<button class="bl" data-pb="${k}" aria-expanded="${!!open}"><i style="background:${grad(cs)}"></i><span class="sl${cs.length>4?' many':''}">${cs.map(c=>`<b style="${chip(c)}">${c}</b>`).join('')}</span></button>${open?panel(k):''}</div>`};
 const cell=(m,p)=>`<button class="m" data-m="${m.c}"${p===undefined?'':` aria-pressed="${p}"`}>${dot(m)}<b>${m.c}</b><small>${esc(m.n)}</small></button>`;
 const strips=c=>`<span class="st">${c.map(x=>`<i style="background:${by[x].css}"></i>`).join('')}</span><span class="cs">${c.map(x=>`<span>${x}</span>`).join('')}</span>`;
-const surp=spin=>{$('sur').innerHTML=st.sur?`<div class="lk">${st.sur.map(c=>`<button data-lk="${c}" aria-pressed="${!!st.lock[c]}" aria-label="Lock ${c} ${esc(by[c].n)}" style="${chip(c)}"><b>${c}</b>${st.lock[c]?'<svg class="ic" width="17.2" height="20.8" viewBox="4.4 2.68 15.6 18.92" aria-hidden="true"><use href="#i-lock"/></svg>':'<svg class="ic" width="17.2" height="22.2" viewBox="4.4 1.41 15.6 20.19" aria-hidden="true"><use href="#i-open"/></svg>'}</button>`).join('')}</div><div class="sa"><button data-un="1" aria-label="Go back to the last colors"${st.hs?.length?'':' disabled'}><svg class="ic" width="30.0" height="23.8" viewBox="2.27 4.26 18.73 14.9" aria-hidden="true"><use href="#i-back"/></svg></button><button data-shuf="1" aria-label="New colors"><svg class="ic${spin?' go1':''}" width="34.0" height="34.8" viewBox="2.78 1.98 18.87 19.36" aria-hidden="true"><use href="#i-new"/></svg></button><button data-pal="surprise">Blends</button></div>`:'<p class="msg">Tick at least five markers to shuffle.</p>'};
+const surp=spin=>{$('sur').innerHTML=st.sur?`<div class="lk">${st.sur.map(c=>`<button data-lk="${c}" aria-pressed="${!!st.lock[c]}" aria-label="Lock ${c} ${esc(by[c].n)}" style="${chip(c)}"><b>${c}</b>${st.lock[c]?'<svg class="ic" width="17.2" height="20.8" viewBox="4.4 2.68 15.6 18.92" aria-hidden="true"><use href="#i-lock"/></svg>':'<svg class="ic" width="17.2" height="22.2" viewBox="4.4 1.41 15.6 20.19" aria-hidden="true"><use href="#i-open"/></svg>'}</button>`).join('')}</div><div class="sa"><div class="bf"><button data-un="1" aria-label="Go back to the last colors"${st.hs?.length?'':' disabled'}><svg class="ic" width="30.0" height="23.8" viewBox="2.27 4.26 18.73 14.9" aria-hidden="true"><use href="#i-back"/></svg></button><button data-re="1" aria-label="Go forward again"${st.fw?.length?'':' disabled'}><svg class="ic fw" width="30.0" height="23.8" viewBox="2.27 4.26 18.73 14.9" aria-hidden="true"><use href="#i-back"/></svg></button></div><button data-shuf="1" aria-label="New colors"><svg class="ic${spin?' go1':''}" width="34.0" height="34.8" viewBox="2.78 1.98 18.87 19.36" aria-hidden="true"><use href="#i-new"/></svg></button><button data-pal="surprise">Blends</button></div>`:'<p class="msg">Tick at least five markers to shuffle.</p>'};
 // Palettes opens to theme names. A theme or a search shows only what it matches.
-const TAG={'Winter Holiday':'christmas xmas','Frosty Night':'christmas xmas winter snow','Peppermint':'christmas xmas winter candy','Vintage Holiday':'christmas xmas winter','Gingerbread House':'christmas xmas winter cookie','Evergreen Wreath':'christmas xmas winter tree','Candlelight':'winter cozy','Snow Day':'winter','Hot Cocoa':'winter cozy chocolate','Hanukkah Lights':'winter chanukah','Kwanzaa':'winter','New Year Sparkle':'winter eve','Lunar New Year':'winter spring chinese','Valentine Hearts':'winter love','Mardi Gras':'spring','Lucky Clover':'st saint patrick spring irish','Holi':'spring','Spring Eggs':'easter','Eid Evening':'ramadan','Juneteenth':'summer','Fourth of July':'summer 4th independence','Harvest Moon':'fall autumn','Halloween Night':'fall autumn','Pastel Spooky':'halloween fall autumn','Day of the Dead':'fall autumn muertos','Diwali':'fall autumn','Thanksgiving Table':'fall autumn','Wedding Blush':'love','Bouquet':'flower mother','Garden Party':'flower','Golden Anniversary':'love','Bridal Lilac':'wedding flower','Springtime':'spring','Cherry Blossom':'spring flower','First Tulips':'spring flower','April Showers':'spring rain','Lemonade Stand':'summer','Summer Beach':'sea','Autumn Leaves':'fall','Apple Orchard':'fall autumn','Pumpkin Patch':'fall autumn','First Frost':'winter snow','Winter Woods':'snow','Wildflower Meadow':'flower spring','Cottage Garden':'flower','Lavender Fields':'flower','Tropical Fruit':'summer','Ocean':'beach sea','Mermaid Lagoon':'beach sea','Coral Reef':'beach sea','Coastal Calm':'beach sea','Rainy Day':'rain sky','Sunset':'sky','Sunrise':'sky','Galaxy':'night sky','Moonlight':'night sky','Northern Lights':'night sky','Cozy Café':'cafe coffee','Vintage Rose':'flower','Ukrainian Sunflowers':'flower','Petrykivka':'flower','Cottagecore':'cottage flower'};
+const TAG={'Farmers Market':'vegetable fall','Ice Cream Parlor':'summer dessert candy','Citrus Squeeze':'summer fruit lemon','Berry Smoothie':'fruit','Avocado Toast':'fruit','Macarons':'dessert pastel paris','Pumpkin Spice':'fall autumn coffee','Watermelon Slice':'summer fruit','Blueberry Pancakes':'fruit breakfast','Honey and Fig':'fruit fall','Santorini':'greece beach sea','Tuscany':'italy','Marrakech':'morocco','Kyoto Spring':'japan spring flower','Paris Rooftops':'france','Havana':'cuba summer','Icelandic Coast':'iceland beach sea','New Orleans':'mardi gras','Sahara Night':'desert night','Amalfi Coast':'italy beach sea summer','London Fog':'england rain','Bali Morning':'tropical beach','Sugar Cookies':'christmas xmas winter cookie','Mulled Wine':'christmas xmas winter','Winter Lights':'christmas xmas','Silver and Blue':'winter hanukkah christmas','Witchy Woods':'halloween fall autumn','Cinco de Mayo':'spring mexico','Rosh Hashanah':'fall autumn jewish','May Day':'spring flower','Beach Wedding':'sea love summer','Picnic Day':'summer','Fresh Rain':'spring','Tulip Rows':'spring flower','Pool Day':'summer','Firefly Evening':'summer night','Golden Hour':'summer sunset sky','Rust and Moss':'fall autumn','Harvest Plum':'fall autumn','Snowed In':'winter snow','Peacock':'bird','Hummingbird':'bird','Monstera':'tropical','Orchid House':'flower','Bluebell Wood':'flower spring','Autumn Fox':'fall animal','Seashells':'beach sea','Storm Front':'sky rain','Cotton Candy Sky':'pastel sunset','Blood Moon':'sky night halloween','Clear Morning':'sky','Soft Pastels':'pastel','Sea Glass':'beach','Quiet Library':'book cozy','Vaporwave':'neon retro','Midcentury':'retro vintage','Art Deco':'vintage','Butterfly Wings':'animal','Winter Holiday':'christmas xmas','Frosty Night':'christmas xmas winter snow','Peppermint':'christmas xmas winter candy','Vintage Holiday':'christmas xmas winter','Gingerbread House':'christmas xmas winter cookie','Evergreen Wreath':'christmas xmas winter tree','Candlelight':'winter cozy','Snow Day':'winter','Hot Cocoa':'winter cozy chocolate','Hanukkah Lights':'winter chanukah','Kwanzaa':'winter','New Year Sparkle':'winter eve','Lunar New Year':'winter spring chinese','Valentine Hearts':'winter love','Mardi Gras':'spring','Lucky Clover':'st saint patrick spring irish','Holi':'spring','Spring Eggs':'easter','Eid Evening':'ramadan','Juneteenth':'summer','Fourth of July':'summer 4th independence','Harvest Moon':'fall autumn','Halloween Night':'fall autumn','Pastel Spooky':'halloween fall autumn','Day of the Dead':'fall autumn muertos','Diwali':'fall autumn','Thanksgiving Table':'fall autumn','Wedding Blush':'love','Bouquet':'flower mother','Garden Party':'flower','Golden Anniversary':'love','Bridal Lilac':'wedding flower','Springtime':'spring','Cherry Blossom':'spring flower','First Tulips':'spring flower','April Showers':'spring rain','Lemonade Stand':'summer','Summer Beach':'sea','Autumn Leaves':'fall','Apple Orchard':'fall autumn','Pumpkin Patch':'fall autumn','First Frost':'winter snow','Winter Woods':'snow','Wildflower Meadow':'flower spring','Cottage Garden':'flower','Lavender Fields':'flower','Tropical Fruit':'summer','Ocean':'beach sea','Mermaid Lagoon':'beach sea','Coral Reef':'beach sea','Coastal Calm':'beach sea','Rainy Day':'rain sky','Sunset':'sky','Sunrise':'sky','Galaxy':'night sky','Moonlight':'night sky','Northern Lights':'night sky','Cozy Café':'cafe coffee','Vintage Rose':'flower','Ukrainian Sunflowers':'flower','Petrykivka':'flower','Cottagecore':'cottage flower'};
 const hues=l=>{const n={};l.forEach(c=>{const [r,g,b]=by[c].css.match(/\d+/g).map(Number),x=Math.max(r,g,b),d=x-Math.min(r,g,b);let k;if(d<22)k=x>215?'white':x<60?'black':'grey';else{let a=(x===r?((g-b)/d+6)%6:x===g?(b-r)/d+2:(r-g)/d+4)*60;k=d/x<.42&&a>10&&a<55?'brown':a<12||a>346?'red':a<40?'orange':a<66?'yellow':a<170?'green':a<255?'blue':a<300?'purple':'pink';if(a>158&&a<200)n.teal=(n.teal||0)+1}n[k]=(n[k]||0)+1});return Object.keys(n).filter(k=>n[k]>1||k==='white'||k==='black')};
 const wds=s=>s.toLowerCase().replace(/[’'.]/g,'').split(/[^\p{L}\p{N}]+/u).filter(Boolean),SAY={gray:'grey',violet:'purple',turquoise:'teal',aqua:'teal'};
 const palFind=q=>{let t=wds(q).map(w=>SAY[w]||w);const u=t.filter(w=>!['day','of','the','and','colors','palette','palettes'].includes(w));if(u.length)t=u;
@@ -319,10 +388,10 @@ const palFind=q=>{let t=wds(q).map(w=>SAY[w]||w);const u=t.filter(w=>!['day','of
 const ARR='<svg class="ic" width="30.0" height="23.8" viewBox="2.27 4.26 18.73 14.9" aria-hidden="true"><use href="#i-back"/></svg>';
 let palKey='';const palBand=(p,i)=>{const c=fill(p).map(x=>x.u),o=!!st.bd?.[p.id];return `<div class="bw" style="--i:${Math.min(i,7)}"><button class="bd" data-bd="${p.id}" aria-expanded="${o}">${c.map(x=>`<i style="${chip(x)}"><u>${x}</u></i>`).join('')}<b>${esc(p.n)}</b></button><div class="bo"${o?'':' hidden'}><button data-pal="${p.id}">Blends</button></div></div>`};
 const palList=()=>{const q=(st.pq||'').trim(),TH=[...new Set(PAL.map(p=>p.g))];if(st.pt&&!TH.includes(st.pt))st.pt=null;
- if(!$('pS')){palKey='';$('s-pal').innerHTML='<h1 class="tt" id="pH"></h1><div id="pz"><label><svg class="ic" width="21.1" height="21.7" viewBox="2.42 1.85 19.14 19.7" aria-hidden="true"><use href="#i-search"/></svg><input id="pS" type="search" aria-label="Search palettes by theme, season or color" autocomplete="off" enterkeyhint="search"><button id="pX" aria-label="Clear search"><svg class="ic" width="17.0" height="16.4" viewBox="4.28 4.28 15.44 14.88" aria-hidden="true"><use href="#i-close"/></svg></button></label></div><div id="pL" class="ez" aria-live="polite"></div>';$('pS').value=st.pq||'';
+ if(!$('pS')){palKey='';$('s-pal').innerHTML=`<div id="ph"><button class="ar" id="pB" data-pt="*" aria-label="Back to themes">${ARR}</button><h1 id="pH"></h1></div><div id="pz"><label><svg class="ic" width="21.1" height="21.7" viewBox="2.42 1.85 19.14 19.7" aria-hidden="true"><use href="#i-search"/></svg><input id="pS" type="search" aria-label="Search palettes by theme, season or color" autocomplete="off" enterkeyhint="search"><button id="pX" aria-label="Clear search"><svg class="ic" width="17.0" height="16.4" viewBox="4.28 4.28 15.44 14.88" aria-hidden="true"><use href="#i-close"/></svg></button></label></div><div id="pL" class="ez" aria-live="polite"></div>`;$('pS').value=st.pq||'';
   $('pS').oninput=()=>{st.pq=$('pS').value;st.pt=null;palList();sess()};$('pS').onkeydown=e=>{if(e.key==='Enter')$('pS').blur()};$('pX').onclick=()=>{$('pS').value=st.pq='';palList();sess();$('pS').focus()}}
- $('pH').textContent=!q&&st.pt||'Palettes';$('pX').hidden=!st.pq;const l=q?palFind(q):st.pt?PAL.filter(p=>p.g===st.pt):[],k=q?'q'+l.map(p=>p.id):st.pt||'*';
- if(k===palKey)return;palKey=k;$('pL').innerHTML=q?l.map(palBand).join('')||'<p class="in">No matches</p>':st.pt?`<button class="ar" data-pt="*" aria-label="Back to themes">${ARR}</button>`+l.map(palBand).join(''):TH.map((t,i)=>`<button class="th" data-pt="${t}" style="--i:${i}">${t}</button>`).join('')};
+ $('pH').textContent=!q&&st.pt||'Palettes';$('pX').hidden=!st.pq;$('pz').hidden=!q&&!!st.pt;$('pB').hidden=q||!st.pt;const l=q?palFind(q):st.pt?PAL.filter(p=>p.g===st.pt):[],k=q?'q'+l.map(p=>p.id):st.pt||'*';
+ if(k===palKey)return;palKey=k;$('pL').innerHTML=q?l.map(palBand).join('')||'<p class="in">No matches</p>':st.pt?l.map(palBand).join(''):TH.map((t,i)=>`<button class="th" data-pt="${t}" style="--i:${i}">${t}</button>`).join('')};
 const palOpen=p=>{const c=fill(p);$('s-pal').innerHTML=`<div class="bar in" style="padding-top:20px;justify-content:space-between"><button class="ar" data-back="1" aria-label="${p.id==='surprise'?'Back to Random':'Back to palettes'}">${ARR}</button></div><h1>${esc(p.n)}</h1>${strips(c.map(x=>x.u))}<div class="bar in" style="padding-block:var(--g)"><button data-all="1">Collapse all</button><button data-all="0">Expand all</button></div>`+c.map(({c,u})=>{const t=three(u),k=p.id+'-'+c,shut=!!st.shut[k];return `<div class="co"><button class="tg" data-tg="${k}" aria-expanded="${!shut}" aria-controls="cb-${k}">${dot(by[u])}<div><h2>${u} ${esc(by[u].n)}</h2>${u!==c?`<span class="soft">Closest you have to ${c} ${esc(by[c].n)}</span>`:''}</div></button><div class="cb" id="cb-${k}"${shut?' hidden':''}>${t.map(([l,x])=>row(x,0,l)).join('')||`<p class="msg">No good blend for ${u} in this set.</p>`}<div class="mo"><button data-more="${u}">More ${u} blends</button></div></div></div>`}).join('')};
 const GO=[['plan','Plan',()=>flat(['CG01','CG24','CG28'])],['between','Blend',()=>grad(['WG10','CG24','CG28'])],['pal','Palettes',()=>flat(['CG01','CG02','CG24','CG25','CG28','WG38'])],['sur','Random',()=>flat(['CG02','CG24','CG01','CG28','WG38'])]];
 // The spectrum on the main page: white to black, brown to cream, then pink round to deep violet. Hand-picked, so nothing muddies it.
@@ -368,7 +437,7 @@ const pFrom=c=>{const p=st.pn,m=by[c];p.f=c;p.b=PT.map((x,i)=>[Math.min(...x.map
 $('pq').oninput=()=>{const q=$('pq').value.trim().toLowerCase(),l=q?M.filter(m=>has(m.c)&&(m.c+' '+m.n).toLowerCase().includes(q)).sort((a,b)=>(b.c.toLowerCase()===q)-(a.c.toLowerCase()===q)||b.c.toLowerCase().startsWith(q)-a.c.toLowerCase().startsWith(q)).slice(0,6):[];$('pr').innerHTML=l.map(m=>`<button data-q="f,${m.c}"><i style="background:${m.css}"></i>${m.c} ${esc(m.n)}</button>`).join('')||(q?'<p style="padding:10px 0">No matches</p>':'')};
 $('pq').onkeydown=e=>{if(e.key==='Enter'){const b=$('pr').querySelector('button');if(b){b.click();$('pq').blur()}}};
 $('s-plan').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const p=st.pn,[k,v,j]=b.dataset.q.split(',');
- if(k==='+'||k==='-'){p.n=Math.max(2,Math.min(7,p.n+(k==='+'?1:-1)));p.k.length=Math.min(p.k.length,p.n)}else if(k==='v')p.v=!p.v;else if(k==='f'){pFrom(v);scrollTo(0,0)}
+ if(k==='+'||k==='-'){if(k==='-'&&p.n>1&&p.k[p.n-1])for(let i=p.n-2;i>=0;i--)if(!p.k[i]){p.k.splice(i,1);break}p.n=Math.max(1,Math.min(7,p.n+(k==='+'?1:-1)));p.k.length=Math.min(p.k.length,p.n)}else if(k==='v')p.v=!p.v;else if(k==='f'){pFrom(v);scrollTo(0,0)}
  else if(k==='k'){if(p.k[v])return pwOpen(+v,+j);while(p.k.length<v)p.k.push(null);p.k[v]=[...pnRows()[v]]}
  plan();sess();document.querySelector(`[data-q="${b.dataset.q}"]`)?.focus({preventScroll:true})};
 // A kept row's marker: change it for a close one, or let the row go.
@@ -433,8 +502,9 @@ let ly=0;document.addEventListener('click',e=>{const b=e.target.closest('button'
  else if(d.bd){const o=b.getAttribute('aria-expanded')!=='true';(st.bd||(st.bd={}))[d.bd]=o;b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o}
  else if(d.pt){st.pt=d.pt==='*'?null:d.pt;$('pS').value=st.pq='';draw();scrollTo(0,0)}
  else if(d.pal){ly=scrollY;st.pal=d.pal;st.tab='pal';draw();scrollTo(0,0)}
- else if(d.shuf){st.hs=[...(st.hs||[]),st.sur].slice(-30);shuffle();surp(1);sess();document.querySelector('[data-shuf]')?.focus()}
- else if(d.un){let p;while((p=st.hs?.pop())&&!p.every(has));if(p){st.sur=p;for(const c in st.lock)if(!p.includes(c))delete st.lock[c]}surp();sess();document.querySelector('[data-shuf]')?.focus()}
+ else if(d.shuf){st.hs=[...(st.hs||[]),st.sur,...(st.fw||[]).reverse()].slice(-30);st.fw=[];shuffle();surp(1);sess();document.querySelector('[data-shuf]')?.focus()}
+ else if(d.un){let p;while((p=st.hs?.pop())&&!p.every(has));if(p){(st.fw||(st.fw=[])).push(st.sur);st.sur=p;for(const c in st.lock)if(!p.includes(c))delete st.lock[c]}surp();sess();document.querySelector('[data-shuf]')?.focus()}
+ else if(d.re){let p;while((p=st.fw?.pop())&&!p.every(has));if(p){(st.hs||(st.hs=[])).push(st.sur);st.sur=p;for(const c in st.lock)if(!p.includes(c))delete st.lock[c]}surp();sess();document.querySelector('[data-shuf]')?.focus()}
  else if(d.lk){if(st.lock[d.lk])delete st.lock[d.lk];else st.lock[d.lk]=1;surp();sess();document.querySelector(`[data-lk="${d.lk}"]`)?.focus()}
  else if(d.back){if(st.pal==='surprise')st.tab='sur';st.pal=null;draw();scrollTo(0,ly)}
  else if(d.tg||d.all){document.querySelectorAll(d.tg?`[data-tg="${d.tg}"]`:'[data-tg]').forEach(t=>{const shut=d.tg?t.getAttribute('aria-expanded')==='true':d.all==='1';st.shut[t.dataset.tg]=shut;t.setAttribute('aria-expanded',!shut);t.nextElementSibling.hidden=shut})}
